@@ -1,5 +1,6 @@
 ﻿using EtAndHkIde.Archive;
 using EtAndHkIde.Archive.Models;
+using HtmlAgilityPack;
 using System.Text.Json;
 
 namespace EtAndHkIde.CLI.Zotero
@@ -113,12 +114,22 @@ namespace EtAndHkIde.CLI.Zotero
         {
             var itemType = GetStringValue(zoteroTopItem.Data, "itemType", true);
 
+            // strip HTML from citation
+            var citation = "";
+            if (!string.IsNullOrEmpty(zoteroTopItem.Citation))
+            {
+                var doc = new HtmlDocument();
+                doc.LoadHtml(zoteroTopItem.Citation);
+                citation = HtmlEntity.DeEntitize(doc.DocumentNode.InnerText).Trim();
+            }
+
             var item = new Item
             {
                 Key = zoteroTopItem.Key,
                 ItemType = _itemTypes[itemType],
                 Title = GetStringValue(zoteroTopItem.Data, "title"),
-                Abstract = GetStringValue(zoteroTopItem.Data, "abstractNote")
+                Abstract = GetStringValue(zoteroTopItem.Data, "abstractNote"),
+                Citation = citation
             };
 
             AttachChildren(item, zoteroChildItems);

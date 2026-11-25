@@ -7,6 +7,7 @@ namespace EtAndHkIde.CLI.Zotero
     public class ZoteroLocalApiService
     {
         private readonly HttpClient _httpClient;
+        private static readonly string _include = "include=data,citation&style=chicago-notes-bibliography";
 
         public ZoteroLocalApiService()
         {
@@ -35,14 +36,14 @@ namespace EtAndHkIde.CLI.Zotero
 
         public async Task<List<ZoteroItem>> GetItemsByCollectionAsync(string collectionKey)
         {
-            using var response = await _httpClient.GetAsync($"api/users/0/collections/{collectionKey}/items");
+            using var response = await _httpClient.GetAsync($"api/users/0/collections/{collectionKey}/items?{_include}");
             response.EnsureSuccessStatusCode();
             return (await response.Content.ReadFromJsonAsync<List<ZoteroItem>>())!;
         }
 
         public async Task<List<ZoteroItem>> GetTopItemsByCollectionAsync(string collectionKey)
         {
-            using var response = await _httpClient.GetAsync($"api/users/0/collections/{collectionKey}/items/top");
+            using var response = await _httpClient.GetAsync($"api/users/0/collections/{collectionKey}/items/top?{_include}");
             response.EnsureSuccessStatusCode();
             return (await response.Content.ReadFromJsonAsync<List<ZoteroItem>>())!;
         }

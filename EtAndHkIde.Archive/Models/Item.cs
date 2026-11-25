@@ -15,6 +15,8 @@ namespace EtAndHkIde.Archive.Models
         public DateTime DateAdded { get; set; }
         public DateTime DateModified { get; set; }
         public ItemContentType ItemContentType { get; set; }
+        public string Citation { get; set; } = string.Empty;
+        public string Thumbnail { get; set; } = string.Empty;
 
         public ICollection<Attachment> Attachments { get; set; } = [];
         public ICollection<ItemAttribute> Attributes { get; set; } = [];
