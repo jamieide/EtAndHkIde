@@ -3,15 +3,11 @@
   "defaultProvider": "cdnjs",
   "libraries": [
     {
-      "library": "twitter-bootstrap@4.5.3",
+      "library": "twitter-bootstrap@5.3.9",
       "destination": "wwwroot/lib/twitter-bootstrap/"
     },
     {
-      "library": "jquery@3.5.1",
-      "destination": "wwwroot/lib/jquery/"
-    },
-    {
-      "library": "lightbox2@2.11.3",
+      "library": "lightbox2@2.12.0",
       "destination": "wwwroot/lib/lightbox2/"
     },
     {
@@ -19,7 +15,7 @@
       "destination": "wwwroot/lib/font-awesome/"
     },
     {
-      "library": "bootswatch@4.5.3",
+      "library": "bootswatch@5.3.8",
       "destination": "wwwroot/lib/bootswatch/"
     }
   ]

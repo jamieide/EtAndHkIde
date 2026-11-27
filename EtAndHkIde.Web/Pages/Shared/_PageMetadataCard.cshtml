@@ -7,7 +7,7 @@
                 @Model.Title
             </a>
         </h5>
-        <div class="text-muted text-right">
+        <div class="text-muted text-end">
             <small title="publish date">@Model.PublishDate.ToShortDateString()</small>
         </div>
     </div>
@@ -19,7 +19,7 @@
         @if (Model.PreviewQuote.HasValue())
         {
             <blockquote class="blockquote m-2 text-center">
-                <i class="fas fa-quote-left fa-xs text-muted mr-2"></i>@Html.Raw(Model.PreviewQuote)<i class="fas fa-quote-right fa-xs text-muted ml-2"></i>
+                <i class="fas fa-quote-left fa-xs text-muted me-2"></i>@Html.Raw(Model.PreviewQuote)<i class="fas fa-quote-right fa-xs text-muted ms-2"></i>
             </blockquote>
         }
     </div>

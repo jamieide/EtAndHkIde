@@ -3,13 +3,30 @@
 @{
 }
 
-<table class="table">
+<div class="row row-cols-md-4">
+    @foreach (var item in Model.Items)
+    {
+        <div class="col mb-4">
+            <div class="card" style="max-width: 320px">
+                <img src="~/zotero/@item.Thumbnail" class="card-img-top" />
+                <div class="card-body">
+                    <h4 class="card-title">@item.Title</h4>
+                    <p class="card-text">@item.Abstract</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+@* <table class="table">
     <thead>
     </thead>
     <tbody>
         @foreach (var item in Model.Items)
         {
             <tr>
+                <td>
+                    <img src="~/zotero/@item.Thumbnail" />
+                </td>
                 <td>
                     <a asp-page="item" asp-route-key="@item.Key">@item.Title</a>
                 </td>
@@ -20,4 +37,4 @@
         }
 
     </tbody>
-</table>
+</table> *@

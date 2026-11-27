@@ -23,7 +23,7 @@
         @foreach (var key in Model.Pages.Keys)
         {
             <li class="page-item nav-item">
-                <a class="page-link nav-link @(key == 1 ? "active" : "")" data-toggle="tab" href="#@Model.Prefix-@key">@key</a>
+                <a class="page-link nav-link @(key == 1 ? "active" : "")" data-bs-toggle="tab" href="#@Model.Prefix-@key">@key</a>
             </li>
         }
     </ul>

@@ -31,9 +31,8 @@ namespace EtAndHkIde.CLI.ImageSharp
             var imageContentTypes = new HashSet<string> { "image/jpeg", "image/jpg", "image/png", "image/tiff" };
 
             var items = _dbContext.CollectionItem
-                .Where(x => x.Collection.Key == "LHA7YL58" && x.Item.ItemType == "Newspaper Article")
                 .Include(x => x.Item).ThenInclude(x => x.Attachments)
-                .Select(x => x.Item).Take(10);
+                .Select(x => x.Item);
 
             foreach (var item in items)
             {
@@ -41,6 +40,12 @@ namespace EtAndHkIde.CLI.ImageSharp
                 {
                     if (!imageContentTypes.Contains(attachment.ContentType) || string.IsNullOrEmpty(attachment.Path))
                     {
+                        continue;
+                    }
+                    if (!File.Exists(attachment.Path))
+                    {
+                        // TODO at least log
+                        // failed on banker
                         continue;
                     }
                     using Image image = Image.Load(attachment.Path);
@@ -142,7 +147,8 @@ namespace EtAndHkIde.CLI.ImageSharp
             var iptcCaption = iptc.GetValues(IptcTag.Caption).FirstOrDefault();
             if (string.IsNullOrEmpty(iptcCaption?.Value))
             {
-                var caption = $"{item.Abstract}{Environment.NewLine}Source: {item.Citation}";
+                var abstractContent = item.Abstract.Length > 500 ? item.Abstract.Substring(0, 500) : item.Abstract;
+                var caption = $"{abstractContent}{Environment.NewLine}Source: {item.Citation}";
                 iptc.SetValue(IptcTag.Caption, caption);
             }
             image.Metadata.IptcProfile = iptc;

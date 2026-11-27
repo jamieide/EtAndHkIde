@@ -5,11 +5,11 @@
     var citationIcons = new Dictionary<CitationType, string>
 {
         {CitationType.Undefined, ""},
-        {CitationType.Book, "<i class=\"fas fa-book mr-1\"></i>"},
-        {CitationType.Magazine, "<i class=\"fas fa-book-open mr-1\"></i>"},
-        {CitationType.Newspaper, "<i class=\"far fa-newspaper mr-1\"></i>"},
-        {CitationType.Pdf, "<i class=\"fa fa-file-pdf mr-1\"></i>"},
-        {CitationType.Website, "<i class=\"fas fa-external-link-square-alt mr-1\"></i>"}
+        {CitationType.Book, "<i class=\"fas fa-book me-1\"></i>"},
+        {CitationType.Magazine, "<i class=\"fas fa-book-open me-1\"></i>"},
+        {CitationType.Newspaper, "<i class=\"far fa-newspaper me-1\"></i>"},
+        {CitationType.Pdf, "<i class=\"fa fa-file-pdf me-1\"></i>"},
+        {CitationType.Website, "<i class=\"fas fa-external-link-square-alt me-1\"></i>"}
     };
 }
 <partial name="_PageBanner" />
@@ -53,25 +53,25 @@
                     @RenderSection("SidebarContent", false)
                     <p class="card-text text-muted">
                         <small>
-                            <span class="mr-2">Published</span>
+                            <span class="me-2">Published</span>
                             @if (Model.Metadata.PublishDate.HasValue)
                             {
                                 @Model.Metadata.PublishDate.Value.ToShortDateString();
                             }
                             else
                             {
-                                <span class="badge badge-warning">DRAFT</span>
+                                <span class="badge bg-warning">DRAFT</span>
                             }
                             @if (Model.Metadata.UpdatedDate.HasValue)
                             {
-                                <br /><span class="mr-2">Updated</span>@Model.Metadata.UpdatedDate.ToShortDateString()
+                                <br /><span class="me-2">Updated</span>@Model.Metadata.UpdatedDate.ToShortDateString()
                             }
                         </small>
                     </p>
                     @if (Model.Metadata.Tags.Any())
                     {
                         <div class="mt-3">
-                            <a href="#tags" data-toggle="collapse" title="click to show/hide tags"><i class="fas fa-tag mr-2"></i>Tags</a>
+                            <a href="#tags" data-bs-toggle="collapse" title="click to show/hide tags"><i class="fas fa-tag me-2"></i>Tags</a>
                         </div>
                         <div id="tags" class="collapse">
                             <ul class="list-group list-group-flush">
