@@ -1,40 +1,39 @@
 ﻿@page "{key}"
+@using EtAndHkIde.Archive.Models
 @model EtAndHkIde.Web.Pages.Archive.CollectionModel
 @{
 }
 
-<div class="row row-cols-md-4">
+<div class="row row-cols-md-2 g-4">
     @foreach (var item in Model.Items)
     {
-        <div class="col mb-4">
-            <div class="card" style="max-width: 320px">
-                <img src="~/zotero/@item.Thumbnail" class="card-img-top" />
-                <div class="card-body">
-                    <h4 class="card-title">@item.Title</h4>
-                    <p class="card-text">@item.Abstract</p>
+        <div class="col">
+            @if (item.ItemContentType == ItemContentType.Advertising)
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-subtitle text-end">@item.Date?.Year</h5>
+                    </div>
+                    <div class="card-body text-center">
+                        <img src="~/zotero/@item.Thumbnail" class="shadow" />
+                    </div>
                 </div>
-            </div>
+            }
+            else
+            {
+                <div class="card shadow h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Title</h5>
+                        <h6 class="card-subtitle mb-2">
+                            <small>@item.Date?.ToString("MMMM dd, yyyy")</small>
+                        </h6>
+                        <img src="~/zotero/@item.Thumbnail" class="shadow float-end m-2" height="160" width="160" />
+                        <p class="card-text">@item.Abstract</p>
+                    </div>
+                </div>
+            }
         </div>
     }
 </div>
-@* <table class="table">
-    <thead>
-    </thead>
-    <tbody>
-        @foreach (var item in Model.Items)
-        {
-            <tr>
-                <td>
-                    <img src="~/zotero/@item.Thumbnail" />
-                </td>
-                <td>
-                    <a asp-page="item" asp-route-key="@item.Key">@item.Title</a>
-                </td>
-                <td>@item.Abstract</td>
-                <td>@item.Date</td>
-            </tr>
-            
-        }
 
-    </tbody>
-</table> *@
+
