@@ -7,8 +7,10 @@ using System.Threading.Tasks;
 
 namespace EtAndHkIde.Web.Pages.Archive
 {
-    public class IndexModel(ArchiveService archiveService) : PageModel
+    public class IndexModel(ArchiveService archiveService, CollectionTrees collectionTrees) : PageModel
     {
+        private readonly CollectionTrees _collectionTrees = collectionTrees;
+
         public async Task<IActionResult> OnGetAsync()
         {
             Collections = await archiveService.GetSubCollections("NJVGILN7");

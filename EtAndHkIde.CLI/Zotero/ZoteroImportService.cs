@@ -10,7 +10,6 @@ namespace EtAndHkIde.CLI.Zotero
         private readonly ZoteroLocalApiService _zotero;
         private readonly ArchiveDbContext _dbContext;
 
-        public string _rootCollectionKey { get; set; } = string.Empty;
         private Dictionary<string, string> _itemTypes = [];
         private Dictionary<string, string> _itemFields = [];
         private Dictionary<string, ItemContentType> _itemContentTypeByTag = [];
@@ -23,7 +22,6 @@ namespace EtAndHkIde.CLI.Zotero
 
         public async Task ExecuteAsync(string rootCollectionKey)
         {
-            _rootCollectionKey = rootCollectionKey;
 
             using var txn = await _dbContext.Database.BeginTransactionAsync();
 
@@ -44,7 +42,7 @@ namespace EtAndHkIde.CLI.Zotero
                 };
 
                 var zoteroCollection = await _zotero.GetCollectionAsync(rootCollectionKey);
-                await ProcessCollection(zoteroCollection);
+                await ProcessCollection(null, zoteroCollection);
 
                 txn.Commit();
             }
@@ -55,14 +53,18 @@ namespace EtAndHkIde.CLI.Zotero
             }
         }
 
-        private async Task ProcessCollection(ZoteroCollection zoteroCollection)
+        private async Task ProcessCollection(ZoteroCollection? parentZoteroCollection, ZoteroCollection zoteroCollection)
         {
             var collection = new Collection
             {
                 Key = zoteroCollection.Key,
                 Name = GetStringValue(zoteroCollection.Data, "name", true),
-                ParentKey = _rootCollectionKey
             };
+            if (parentZoteroCollection != null)
+            {
+                collection.ParentKey = parentZoteroCollection.Key;
+            }
+
             _dbContext.Collection.Add(collection);
             await ProcessCollectionItems(collection);
             _dbContext.SaveChanges();
@@ -71,7 +73,7 @@ namespace EtAndHkIde.CLI.Zotero
             var subCollections = await _zotero.GetSubCollectionsAsync(zoteroCollection.Key);
             foreach (var subCollection in subCollections)
             {
-                await ProcessCollection(subCollection);
+                await ProcessCollection(zoteroCollection, subCollection);
             }
         }
 
