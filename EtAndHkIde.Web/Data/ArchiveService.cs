@@ -50,5 +50,17 @@ namespace EtAndHkIde.Web.Data
                 .Include(x => x.Notes)
                 .SingleOrDefaultAsync();
         }
+
+        public List<CollectionSummaryViewModel> GetCollectionSummaries()
+        {
+            return _dbContext.Collection
+                .Select(x => new CollectionSummaryViewModel
+                {
+                    Key = x.Key,
+                    Name = x.Name,
+                    ParentKey = x.ParentKey,
+                    ItemCount = x.CollectionItems.Count()
+                }).ToList();
+        }
     }
 }

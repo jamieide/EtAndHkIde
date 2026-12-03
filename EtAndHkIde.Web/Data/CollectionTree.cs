@@ -1,12 +1,15 @@
 ﻿using EtAndHkIde.Archive.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
-namespace EtAndHkIde.Archive.Utilities
+namespace EtAndHkIde.Web.Data
 {
     public class CollectionNode
     {
         private List<CollectionNode> _children = [];
 
-        internal CollectionNode(Collection collection, CollectionNode? parent)
+        internal CollectionNode(CollectionSummaryViewModel collection, CollectionNode parent)
         {
             Collection = collection;
             if (parent != null)
@@ -16,34 +19,35 @@ namespace EtAndHkIde.Archive.Utilities
             }
         }
 
-        public Collection Collection { get; }
-        public CollectionNode? Parent { get; } = null;
+        public CollectionSummaryViewModel Collection { get; }
+        public CollectionNode Parent { get; } = null;
         public IReadOnlyList<CollectionNode> Children => _children;
 
+        public bool HasChildren => _children.Count > 0;
     }
 
     public class CollectionTree
     {
-        private readonly Dictionary<string, CollectionNode> _byKey = [];
+        private readonly Dictionary<string, CollectionNode> _byKey = new(StringComparer.OrdinalIgnoreCase);
 
-        public CollectionTree(Collection rootCollection)
+        public CollectionTree(CollectionSummaryViewModel rootCollection)
         {
             Root = new CollectionNode(rootCollection, null);
             _byKey.Add(rootCollection.Key, Root);
         }
 
-        public CollectionNode? Get(string key) => _byKey.GetValueOrDefault(key);
+        public CollectionNode Get(string key) => _byKey.GetValueOrDefault(key);
 
         public CollectionNode Root { get; }
 
-        internal CollectionNode Add(Collection collection)
+        internal CollectionNode Add(CollectionSummaryViewModel collection)
         {
             if (_byKey.ContainsKey(collection.Key))
             {
                 throw new ArgumentException($"Duplicate collection key '{collection.Key}'");
             }
 
-            CollectionNode? parent = null;
+            CollectionNode parent = null;
             if (!string.IsNullOrEmpty(collection.ParentKey))
             {
                 if (_byKey.TryGetValue(collection.ParentKey, out var outParent))
@@ -64,16 +68,16 @@ namespace EtAndHkIde.Archive.Utilities
 
     public class CollectionTreeFactory
     {
-        private readonly Dictionary<string, Collection> _byKey;
-        private readonly ILookup<string, Collection> _byParentKey;
+        private readonly Dictionary<string, CollectionSummaryViewModel> _byKey;
+        private readonly ILookup<string, CollectionSummaryViewModel> _byParentKey;
 
-        public CollectionTreeFactory(IList<Collection> collections)
+        public CollectionTreeFactory(IList<CollectionSummaryViewModel> collections)
         {
             _byKey = collections.ToDictionary(k => k.Key);
             _byParentKey = collections.ToLookup(k =>  k.ParentKey);
         }
 
-        public CollectionTree Build(string rootCollectionKey)
+        public CollectionTree Build(string rootCollectionKey, params string[] skipCollectionKeys)
         {
             if (!_byKey.TryGetValue(rootCollectionKey, out var rootCollection))
             {
@@ -81,13 +85,15 @@ namespace EtAndHkIde.Archive.Utilities
             }
             
             var collectionTree = new CollectionTree(rootCollection);
-            PopulateChildren(collectionTree, rootCollection);
+            PopulateChildren(collectionTree, rootCollection, skipCollectionKeys);
             return collectionTree;
         }
 
-        private void PopulateChildren(CollectionTree collectionTree, Collection collection)
+        private void PopulateChildren(CollectionTree collectionTree, CollectionSummaryViewModel collection, params string[] skipCollectionKeys)
         {
-            foreach (var child in _byParentKey[collection.Key])
+            var children = _byParentKey[collection.Key]
+                .Where(x => !skipCollectionKeys.Contains(x.Key));
+            foreach (var child in children)
             {
                 collectionTree.Add(child);
                 PopulateChildren(collectionTree, child);

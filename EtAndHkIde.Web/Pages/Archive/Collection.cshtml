@@ -4,6 +4,21 @@
 @{
 }
 
+<h1>@Model.Collection.Name</h1>
+
+<section>
+    <h2>Sub-collections</h2>
+    <ul>
+        @foreach (var subCollection in Model.SubCollections)
+        {
+            <li>
+                <a asp-action="Collection" asp-route-key="@subCollection.Key">@subCollection.Name</a>
+            </li>
+        }
+    </ul>
+</section>
+
+<h2>Items</h2>
 <div class="row row-cols-md-2 g-4">
     @foreach (var item in Model.Items)
     {

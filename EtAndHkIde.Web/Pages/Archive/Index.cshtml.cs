@@ -1,22 +1,25 @@
-using EtAndHkIde.Archive.Models;
 using EtAndHkIde.Web.Data;
+using EtAndHkIde.Web.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace EtAndHkIde.Web.Pages.Archive
 {
-    public class IndexModel(ArchiveService archiveService, CollectionTrees collectionTrees) : PageModel
+    public class IndexModel(AppSettings appSettings) : PageModel
     {
-        private readonly CollectionTrees _collectionTrees = collectionTrees;
+        private readonly AppSettings _appSettings = appSettings;
 
         public async Task<IActionResult> OnGetAsync()
         {
-            Collections = await archiveService.GetSubCollections("NJVGILN7");
+            Collections = _appSettings.Archive.Root.Children
+                .Select(x => x.Collection)
+                .ToList();
             return Page();
         }
 
-        public List<Collection> Collections { get; set; }
+        public List<CollectionSummaryViewModel> Collections { get; set; }
     }
 }
