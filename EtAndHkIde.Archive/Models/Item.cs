@@ -18,7 +18,7 @@ namespace EtAndHkIde.Archive.Models
         public string Citation { get; set; } = string.Empty;
         public string Thumbnail { get; set; } = string.Empty;
 
-        public ICollection<CollectionItem> Items { get; set; } = [];
+        public ICollection<CollectionItem> CollectionItems { get; set; } = [];
         public ICollection<Attachment> Attachments { get; set; } = [];
         public ICollection<ItemAttribute> Attributes { get; set; } = [];
         public ICollection<Note> Notes { get; set; } = [];

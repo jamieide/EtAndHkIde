@@ -1,0 +1,16 @@
+﻿@page "{key}"
+@model EtAndHkIde.Web.Pages.Archive.TopicsModel
+@{
+}
+
+<h1>@Model.Topic.Name</h1>
+
+<h2>Items</h2>
+<div class="row row-cols-md-2 g-4">
+    @foreach (var item in Model.Items)
+    {
+        <div class="col">
+            <partial name="_ItemCard" model="item" />
+        </div>
+    }
+</div>

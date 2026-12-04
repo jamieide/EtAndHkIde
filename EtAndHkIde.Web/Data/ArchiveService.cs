@@ -29,7 +29,7 @@ namespace EtAndHkIde.Web.Data
         public async Task<List<Collection>> GetSubCollections(string key)
         {
             return await _dbContext.Collection
-                .Where(x => x.Key != x.ParentKey && x.ParentKey == key.ToUpper())
+                .Where(x => x.Key != x.ParentKey && x.ParentKey == key.ToUpperInvariant())
                 .OrderBy(x => x.Name)
                 .ToListAsync();
         }
@@ -37,7 +37,7 @@ namespace EtAndHkIde.Web.Data
         public async Task<List<Item>> GetItemsByCollection(string key)
         {
             return await _dbContext.CollectionItem
-                .Where(x => x.Collection.Key == key.ToUpper())
+                .Where(x => x.Collection.Key == key.ToUpperInvariant())
                 .Select(x => x.Item)
                 .ToListAsync();
         }
@@ -45,16 +45,28 @@ namespace EtAndHkIde.Web.Data
         public async Task<Item> GetItem(string key)
         {
             return await _dbContext.Item
-                .Where(x => x.Key == key.ToUpper())
+                .Where(x => x.Key == key.ToUpperInvariant())
+                .Include(x => x.Attachments)
                 .Include(x => x.Attributes)
                 .Include(x => x.Notes)
                 .SingleOrDefaultAsync();
         }
 
-        public List<CollectionSummaryViewModel> GetCollectionSummaries()
+        public async Task<Item> GetItem(string collectionKey, string itemKey)
+        {
+            return await _dbContext.Item
+                .Where(x => x.Key == itemKey.ToUpperInvariant() &&
+                    x.CollectionItems.Any(y => y.Collection.Key == collectionKey.ToUpperInvariant()))
+                .Include(x => x.Attachments)
+                .Include(x => x.Attributes)
+                .Include(x => x.Notes)
+                .SingleOrDefaultAsync();
+        }
+
+        public List<CollectionSummaryDTO> GetCollectionSummaryDTOs()
         {
             return _dbContext.Collection
-                .Select(x => new CollectionSummaryViewModel
+                .Select(x => new CollectionSummaryDTO
                 {
                     Key = x.Key,
                     Name = x.Name,

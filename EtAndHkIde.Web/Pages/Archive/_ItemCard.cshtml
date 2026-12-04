@@ -1,0 +1,29 @@
+﻿@using EtAndHkIde.Archive.Models
+@model ItemCardViewModel
+
+@if (@Model.Item.ItemContentType == ItemContentType.Advertising)
+{
+    <div class="card">
+        <div class="card-header">
+            <h5 class="card-subtitle text-end">@Model.Item.Date?.Year</h5>
+        </div>
+        <div class="card-body text-center">
+            <img src="~/zotero/@Model.Item.Thumbnail" class="shadow" />
+        </div>
+    </div>
+}
+else
+{
+    <div class="card shadow h-100">
+        <div class="card-body">
+            <h5 class="card-title">
+                <a asp-page="Item" asp-route-groupkey="@Model.GroupKey" asp-route-key="@Model.Item.Key">@Model.Item.Title</a>
+            </h5>
+            <h6 class="card-subtitle mb-2">
+                <small>@Model.Item.Date?.ToString("MMMM dd, yyyy")</small>
+            </h6>
+            <img src="~/zotero/@Model.Item.Thumbnail" class="shadow float-end m-2" height="160" width="160" />
+            <p class="card-text">@Model.Item.Abstract</p>
+        </div>
+    </div>
+}

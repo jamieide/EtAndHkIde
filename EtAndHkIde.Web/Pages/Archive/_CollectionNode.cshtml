@@ -1,0 +1,16 @@
+﻿@using EtAndHkIde.Web.Data
+@model CollectionSummaryViewModel
+
+<li>
+    @Model.Name &ndash; @Model.ItemCount &ndash; @Model.TotaltemCount<br />
+    <a asp-page="Browse" asp-route-key="@Model.Key">@Model.Name</a>
+    @if (Model.HasChildren)
+    {
+        <ul>
+            @foreach (var child in Model.Children)
+            {
+                <partial name="_CollectionNode" model="child" />
+            }
+        </ul>
+    }
+</li>

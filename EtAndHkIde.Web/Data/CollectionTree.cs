@@ -9,7 +9,7 @@ namespace EtAndHkIde.Web.Data
     {
         private List<CollectionNode> _children = [];
 
-        internal CollectionNode(CollectionSummaryViewModel collection, CollectionNode parent)
+        internal CollectionNode(CollectionSummaryDTO collection, CollectionNode parent)
         {
             Collection = collection;
             if (parent != null)
@@ -19,7 +19,7 @@ namespace EtAndHkIde.Web.Data
             }
         }
 
-        public CollectionSummaryViewModel Collection { get; }
+        public CollectionSummaryDTO Collection { get; }
         public CollectionNode Parent { get; } = null;
         public IReadOnlyList<CollectionNode> Children => _children;
 
@@ -30,7 +30,7 @@ namespace EtAndHkIde.Web.Data
     {
         private readonly Dictionary<string, CollectionNode> _byKey = new(StringComparer.OrdinalIgnoreCase);
 
-        public CollectionTree(CollectionSummaryViewModel rootCollection)
+        public CollectionTree(CollectionSummaryDTO rootCollection)
         {
             Root = new CollectionNode(rootCollection, null);
             _byKey.Add(rootCollection.Key, Root);
@@ -40,7 +40,7 @@ namespace EtAndHkIde.Web.Data
 
         public CollectionNode Root { get; }
 
-        internal CollectionNode Add(CollectionSummaryViewModel collection)
+        internal CollectionNode Add(CollectionSummaryDTO collection)
         {
             if (_byKey.ContainsKey(collection.Key))
             {
@@ -68,10 +68,10 @@ namespace EtAndHkIde.Web.Data
 
     public class CollectionTreeFactory
     {
-        private readonly Dictionary<string, CollectionSummaryViewModel> _byKey;
-        private readonly ILookup<string, CollectionSummaryViewModel> _byParentKey;
+        private readonly Dictionary<string, CollectionSummaryDTO> _byKey;
+        private readonly ILookup<string, CollectionSummaryDTO> _byParentKey;
 
-        public CollectionTreeFactory(IList<CollectionSummaryViewModel> collections)
+        public CollectionTreeFactory(IList<CollectionSummaryDTO> collections)
         {
             _byKey = collections.ToDictionary(k => k.Key);
             _byParentKey = collections.ToLookup(k =>  k.ParentKey);
@@ -89,7 +89,7 @@ namespace EtAndHkIde.Web.Data
             return collectionTree;
         }
 
-        private void PopulateChildren(CollectionTree collectionTree, CollectionSummaryViewModel collection, params string[] skipCollectionKeys)
+        private void PopulateChildren(CollectionTree collectionTree, CollectionSummaryDTO collection, params string[] skipCollectionKeys)
         {
             var children = _byParentKey[collection.Key]
                 .Where(x => !skipCollectionKeys.Contains(x.Key));

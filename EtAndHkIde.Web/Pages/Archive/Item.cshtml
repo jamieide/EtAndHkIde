@@ -1,4 +1,44 @@
-﻿@page "{key}"
+﻿@page "browse/{groupKey}/items/{key}"
 @model EtAndHkIde.Web.Pages.Archive.ItemModel
 @{
 }
+
+<h1>@Model.Item.Title</h1>
+
+<h2>Notes</h2>
+@foreach (var note in Model.Item.Notes)
+{
+    <div class="my-3">
+        @Html.Raw(note.Content)
+    </div>
+}
+
+<h2>Attachments</h2>
+@foreach (var attachment in Model.Item.Attachments)
+{
+    @if (attachment.LinkMode == "linked_file")
+    {
+        <img src="~/zotero/@attachment.Display" />
+
+    }
+}
+
+<h3>Paths</h3>
+<ul>
+    @foreach (var attachment in Model.Item.Attachments)
+    {
+        <li>@attachment.Path</li>
+    }
+
+</ul>
+
+<h2>Attributes</h2>
+<table class="table">
+    @foreach (var attribute in Model.Item.Attributes)
+    {
+        <tr>
+            <td>@(attribute.Name)</td>
+            <td>@(attribute.Value)</td>
+        </tr>
+    }
+</table>
