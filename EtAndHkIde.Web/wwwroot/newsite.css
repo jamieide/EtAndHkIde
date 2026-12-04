@@ -121,11 +121,6 @@ a {
         border: 1px solid #c8c0b2;
     }
 
-    .card .card-header {
-        background-color: transparent;
-        border-bottom: none;
-    }
-
     .card .card-title, .card-subtitle {
         font-family: "Cascadia Mono", "Courier New", Courier, monospace;
         color: #713c35;
