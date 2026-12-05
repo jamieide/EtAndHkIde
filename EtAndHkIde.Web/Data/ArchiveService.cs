@@ -63,6 +63,7 @@ namespace EtAndHkIde.Web.Data
                 .SingleOrDefaultAsync();
         }
 
+        // TODO make async
         public List<CollectionSummaryDTO> GetCollectionSummaryDTOs()
         {
             return _dbContext.Collection
@@ -73,6 +74,14 @@ namespace EtAndHkIde.Web.Data
                     ParentKey = x.ParentKey,
                     ItemCount = x.CollectionItems.Count()
                 }).ToList();
+        }
+
+        public async Task<List<string>> GetCollectionKeysForItem(string itemKey)
+        {
+            return await _dbContext.CollectionItem
+                .Where(x => x.Item.Key == itemKey.ToUpperInvariant())
+                .Select(x => x.Collection.Key)
+                .ToListAsync();
         }
     }
 }

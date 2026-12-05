@@ -5,14 +5,21 @@ using System.Linq;
 
 namespace EtAndHkIde.Web.Data
 {
+    // TODO 
     public class ArchiveViewModel
     {
-        public Dictionary<string, CollectionSummaryViewModel> GroupsByKey { get; set; }
-        public CollectionSummaryViewModel Collections { get; set; }
-        public CollectionSummaryViewModel Topics { get; set; }
+        private ArchiveViewModel() { }
+
+        public Dictionary<string, CollectionSummaryViewModel> GroupsByKey { get; private set; }
+        public Dictionary<string, List<CollectionSummaryViewModel>> PathsByKey { get; private set; }
+
+        public CollectionSummaryViewModel Collections { get; private set; }
+        public CollectionSummaryViewModel Topics { get; private set; }
+
 
         public static ArchiveViewModel Build(List<CollectionSummaryDTO> dtos, string archiveKey, string topicKey)
         {
+            // TODO move to method
             var archive = new ArchiveViewModel();
             archive.GroupsByKey = dtos
                 .Select(x => new CollectionSummaryViewModel
@@ -27,6 +34,7 @@ namespace EtAndHkIde.Web.Data
                     }
                 }).ToDictionary(k => k.Key, v => v, StringComparer.OrdinalIgnoreCase);
 
+            // build parent-child relationship
             foreach (var dto in dtos)
             {
                 var node = archive.GroupsByKey[dto.Key];
@@ -37,6 +45,7 @@ namespace EtAndHkIde.Web.Data
                 }
             }
 
+            // split Collections and Topics trees
             archive.Topics = archive.GroupsByKey[archiveKey]
                 .Children
                 .Single(x => x.Key == topicKey);
@@ -49,6 +58,7 @@ namespace EtAndHkIde.Web.Data
 
             SetTotalItemCount(archive.Collections);
             SetTotalItemCount(archive.Topics);
+            BuildPaths(archive);
 
             return archive;
         }
@@ -73,5 +83,24 @@ namespace EtAndHkIde.Web.Data
             group.TotaltemCount = total;
             return total;
         }
+
+        private static void BuildPaths(ArchiveViewModel archive)
+        {
+            archive.PathsByKey = new Dictionary<string, List<CollectionSummaryViewModel>>(StringComparer.OrdinalIgnoreCase);
+            foreach(var kvp in archive.GroupsByKey)
+            {
+                var nodes = new List<CollectionSummaryViewModel>();
+                var node = kvp.Value;
+                while (node is not null)
+                {
+                    nodes.Add(node);
+                    node = node.Parent;
+                }
+
+                nodes.Reverse();
+                archive.PathsByKey.Add(kvp.Key, nodes);
+            }
+        }
+
     }
 }

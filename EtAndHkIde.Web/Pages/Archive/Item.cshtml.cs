@@ -2,6 +2,8 @@ using EtAndHkIde.Archive.Models;
 using EtAndHkIde.Web.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace EtAndHkIde.Web.Pages.Archive
@@ -18,9 +20,18 @@ namespace EtAndHkIde.Web.Pages.Archive
             {
                 return NotFound();
             }
+            Breadcrumbs = _archive.PathsByKey[groupKey];
+
+            var groupKeys = await _archiveService.GetCollectionKeysForItem(key);
+            GroupPaths = groupKeys
+                .Select(x => _archive.PathsByKey[x])
+                .ToList();
+
             return Page();
         }
 
+        public List<CollectionSummaryViewModel> Breadcrumbs { get; set; }
+        public List<List<CollectionSummaryViewModel>> GroupPaths { get; set; }
         public Item Item { get; set; }
     }
 }

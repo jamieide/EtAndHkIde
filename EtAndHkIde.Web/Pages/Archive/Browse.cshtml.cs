@@ -21,10 +21,12 @@ namespace EtAndHkIde.Web.Pages.Archive
 
             Group = group;
             Items = await _archiveService.GetItemsByCollection(key);
+            Breadcrumbs = _archive.PathsByKey[key];
             return Page();
         }
 
         public CollectionSummaryViewModel Group { get; set; }
         public List<Item> Items { get; set; }
+        public List<CollectionSummaryViewModel> Breadcrumbs { get; set; }
     }
 }

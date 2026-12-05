@@ -1,0 +1,16 @@
+﻿@using EtAndHkIde.Web.Data
+@model IEnumerable<CollectionSummaryViewModel>
+
+<nav>
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-page="Index">Archive</a>
+        </li>
+        @foreach(var node in Model)
+        {
+            <li class="breadcrumb-item">
+                <a asp-page="Browse" asp-route-key="@node.Key">@node.Name</a>
+            </li>
+        }
+    </ol>
+</nav>

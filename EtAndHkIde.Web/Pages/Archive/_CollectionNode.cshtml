@@ -2,7 +2,6 @@
 @model CollectionSummaryViewModel
 
 <li>
-    @Model.Name &ndash; @Model.ItemCount &ndash; @Model.TotaltemCount<br />
     <a asp-page="Browse" asp-route-key="@Model.Key">@Model.Name</a>
     @if (Model.HasChildren)
     {

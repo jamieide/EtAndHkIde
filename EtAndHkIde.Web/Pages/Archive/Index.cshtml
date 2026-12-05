@@ -4,27 +4,6 @@
 }
 
 <h2>Collections</h2>
-@* <ul>
-    @foreach (var collection in Model.Archive.Collections.Children)
-    {
-        <li>
-            <a asp-page="Browse" asp-route-key="@collection.Key">@collection.Name</a>
-        </li>
-    }
-</ul>
-
-<h2>Topics</h2>
-<ul>
-    @foreach (var topic in Model.Archive.Topics.Children)
-    {
-        <li>
-            <a asp-page="Browse" asp-route-key="@topic.Key">@topic.Name</a>
-        </li>
-    }
-</ul>
- *@
-
-<h2>Collections</h2>
 <ul>
     @foreach (var collection in Model.Archive.Collections.Children)
     {
