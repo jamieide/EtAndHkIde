@@ -5,16 +5,9 @@
 
 <h2>Collections</h2>
 <ul>
-    @foreach (var collection in Model.Archive.Collections.Children)
+    @foreach (var collection in Model.ArchiveCatalog.RootCollection.Children)
     {
         <partial name="_CollectionNode" model="collection" />
     }
 </ul>
 
-<h2>Topics</h2>
-<ul>
-    @foreach (var topic in Model.Archive.Topics.Children)
-    {
-        <partial name="_CollectionNode" model="topic" />
-    }
-</ul>

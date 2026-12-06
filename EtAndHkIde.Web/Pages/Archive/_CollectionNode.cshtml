@@ -1,8 +1,8 @@
 ﻿@using EtAndHkIde.Web.Data
-@model CollectionSummaryViewModel
+@model CollectionSummary
 
 <li>
-    <a asp-page="Browse" asp-route-key="@Model.Key">@Model.Name</a>
+    <a asp-page="Collections" asp-route-collectionKey="@Model.Key">@Model.Name</a>
     @if (Model.HasChildren)
     {
         <ul>

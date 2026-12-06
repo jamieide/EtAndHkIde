@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace EtAndHkIde.Web.Pages.Archive
 {
-    public class IndexModel(ArchiveViewModel archive) : PageModel
+    public class IndexModel(ArchiveCatalog archiveCatalog) : PageModel
     {
 
         public async Task<IActionResult> OnGetAsync()
@@ -13,6 +13,6 @@ namespace EtAndHkIde.Web.Pages.Archive
             return Page();
         }
 
-        public ArchiveViewModel Archive { get; set; } = archive;
+        public ArchiveCatalog ArchiveCatalog { get; set; } = archiveCatalog;
     }
 }

@@ -1,4 +1,4 @@
-﻿@page "browse/{groupKey}/items/{key}"
+﻿@page "/archive/collections/{collectionKey}/items/{itemKey}"
 @model EtAndHkIde.Web.Pages.Archive.ItemModel
 @{
 }
@@ -6,6 +6,10 @@
 <partial name="_Breadcrumbs" model="@Model.Breadcrumbs" />
 
 <h1>@Model.Item.Title</h1>
+
+<cite>
+    @Model.Item.Citation
+</cite>
 
 <h2>Notes</h2>
 @foreach (var note in Model.Item.Notes)

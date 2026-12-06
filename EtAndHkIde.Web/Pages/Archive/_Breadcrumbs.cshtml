@@ -1,15 +1,15 @@
 ﻿@using EtAndHkIde.Web.Data
-@model IEnumerable<CollectionSummaryViewModel>
+@model IEnumerable<CollectionSummary>
 
 <nav>
     <ol class="breadcrumb">
         <li class="breadcrumb-item">
             <a asp-page="Index">Archive</a>
         </li>
-        @foreach(var node in Model)
+        @foreach (var collectionSummary in Model)
         {
             <li class="breadcrumb-item">
-                <a asp-page="Browse" asp-route-key="@node.Key">@node.Name</a>
+                <a asp-page="Collections" asp-route-collectionKey="@collectionSummary.Key">@collectionSummary.Name</a>
             </li>
         }
     </ol>

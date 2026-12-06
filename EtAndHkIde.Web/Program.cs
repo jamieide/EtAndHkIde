@@ -44,7 +44,7 @@ public partial class Program
             // TODO move key to appsettings
             var collectionSummaryDTOs = dbContext.GetCollectionSummaryDTOs();
 
-            var archive = ArchiveViewModel.Build(collectionSummaryDTOs, "NJVGILN7", "4TNLTLN8");
+            var archive = ArchiveCatalog.Build(collectionSummaryDTOs, "NJVGILN7", "4TNLTLN8");
             return archive;
         });
 

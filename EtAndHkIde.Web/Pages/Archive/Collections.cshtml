@@ -1,0 +1,38 @@
+﻿@page "{collectionKey}"
+@model EtAndHkIde.Web.Pages.Archive.CollectionsModel
+@{
+}
+
+<partial name="_Breadcrumbs" model="@Model.Breadcrumbs" />
+
+<h1>@Model.CollectionSummary.Name</h1>
+
+@if (Model.CollectionSummary.Children.Any())
+{
+    <h2>Sub-collections</h2>
+    <ul>
+        @foreach (var child in Model.CollectionSummary.Children)
+        {
+            <li>
+                <a asp-page="Collections" asp-route-collectionKey="@child.Key">@child.Name</a>
+            </li>
+        }
+    </ul>
+}
+
+@if (Model.Items.Any())
+{
+    <h2>Items</h2>
+    <div class="row row-cols-md-2 g-4">
+        @foreach (var item in Model.Items)
+        {
+            <div class="col">
+                <partial name="_ItemCard" model="@(new ItemCardViewModel
+                         {
+                             CollectionKey = Model.CollectionSummary.Key,
+                             Item = item
+                         })" />
+            </div>
+        }
+    </div>
+}
