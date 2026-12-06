@@ -4,12 +4,15 @@
 }
 
 <partial name="_Breadcrumbs" model="@Model.Breadcrumbs" />
+<partial name="_Citation" model="@Model.Item" />
 
-<h1>@Model.Item.Title</h1>
-
-<cite>
-    @Model.Item.Citation
-</cite>
+<h2>Collection Membership</h2>
+<ul>
+    @foreach (var collection in Model.CollectionMembership)
+    {
+        <li>@collection.Name</li>
+    }
+</ul>
 
 <h2>Notes</h2>
 @foreach (var note in Model.Item.Notes)

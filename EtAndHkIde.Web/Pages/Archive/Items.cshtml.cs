@@ -3,6 +3,7 @@ using EtAndHkIde.Web.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace EtAndHkIde.Web.Pages.Archive
@@ -25,6 +26,9 @@ namespace EtAndHkIde.Web.Pages.Archive
             {
                 return NotFound();
             }
+            var collectionKeys = await _archiveService.GetCollectionMembershipByItem(itemKey);
+            CollectionMembership = collectionKeys
+                .Select(_archiveCatalog.GetByKey);
 
             return Page();
         }
@@ -32,5 +36,6 @@ namespace EtAndHkIde.Web.Pages.Archive
         public CollectionSummary CollectionSummary { get; set; }
         public Item Item { get; set; }
         public IEnumerable<CollectionSummary> Breadcrumbs { get; set; }
+        public IEnumerable<CollectionSummary> CollectionMembership { get; set; }
     }
 }

@@ -42,7 +42,7 @@ namespace EtAndHkIde.Web.Data
         {
             var archive = new ArchiveCatalog();
 
-            archive._collectionsByKey = dtos
+            var collectionSummaries = dtos
                 .Select(x => new CollectionSummary
                 {
                     Key = x.Key,
@@ -53,7 +53,10 @@ namespace EtAndHkIde.Web.Data
                         _ when x.Key == topicKey => "Topics",
                         _ => x.Name
                     }
-                }).ToDictionary(k => k.Key, v => v, StringComparer.OrdinalIgnoreCase);
+                });
+
+            archive._collectionsByKey = collectionSummaries
+                .ToDictionary(k => k.Key, v => v, StringComparer.OrdinalIgnoreCase);
 
             archive._rootCollection = archive._collectionsByKey[rootKey];
 

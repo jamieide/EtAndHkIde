@@ -76,7 +76,7 @@ namespace EtAndHkIde.Web.Data
                 }).ToList();
         }
 
-        public async Task<List<string>> GetCollectionKeysForItem(string itemKey)
+        public async Task<List<string>> GetCollectionMembershipByItem(string itemKey)
         {
             return await _dbContext.CollectionItem
                 .Where(x => x.Item.Key == itemKey.ToUpperInvariant())
