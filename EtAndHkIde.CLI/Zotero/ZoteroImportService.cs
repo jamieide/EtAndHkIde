@@ -38,7 +38,8 @@ namespace EtAndHkIde.CLI.Zotero
                     { "ict: Feature", ItemContentType.Feature },
                     { "ict: Article", ItemContentType.Article },
                     { "ict: Mention", ItemContentType.Mention },
-                    { "ict: Advertising", ItemContentType.Advertising }
+                    { "ict: Advertising", ItemContentType.Advertising },
+                    { "ict: Gallery", ItemContentType.Gallery }
                 };
 
                 var zoteroCollection = await _zotero.GetCollectionAsync(rootCollectionKey);

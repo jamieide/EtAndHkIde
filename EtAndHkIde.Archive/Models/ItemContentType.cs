@@ -6,7 +6,8 @@
         Feature = 1,
         Article = 2,
         Mention = 3,
-        Advertising = 4
+        Advertising = 4,
+        Gallery = 5
     }
 
 }

@@ -13,6 +13,7 @@ namespace EtAndHkIde.Archive.Models
 
         public string LinkMode { get; set; } = string.Empty;
         public string ContentType { get; set; } = string.Empty;
+        public string Caption { get; set; } = string.Empty;
         public string Path { get; set; } = string.Empty;
         public string Thumbnail { get; set; } = string.Empty;
         public string Display { get; set; } = string.Empty;

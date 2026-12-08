@@ -39,6 +39,7 @@ namespace EtAndHkIde.Web.Data
             return await _dbContext.CollectionItem
                 .Where(x => x.Collection.Key == key.ToUpperInvariant())
                 .Select(x => x.Item)
+                .OrderBy(x => x.Date)
                 .ToListAsync();
         }
 
