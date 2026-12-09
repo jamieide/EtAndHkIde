@@ -119,7 +119,7 @@ namespace EtAndHkIde.CLI.ImageSharp
                 });
             }
 
-            SetMetadata(item, image);
+            SetMetadata(item, attachment, image);
 
             try
             {
@@ -140,21 +140,32 @@ namespace EtAndHkIde.CLI.ImageSharp
                 throw;
             }
         }
-        private void SetMetadata(Item item, Image image)
+        private void SetMetadata(Item item, Attachment attachment, Image image)
         {
             // IPTC
             var iptc = image.Metadata.IptcProfile ?? new IptcProfile();
             var iptcCaption = iptc.GetValues(IptcTag.Caption).FirstOrDefault();
-            if (string.IsNullOrEmpty(iptcCaption?.Value))
-            {
-                var abstractContent = item.Abstract.Length > 500 ? item.Abstract.Substring(0, 500) : item.Abstract;
-                var caption = $"{abstractContent}{Environment.NewLine}Source: {item.Citation}";
-                iptc.SetValue(IptcTag.Caption, caption);
-            }
-            image.Metadata.IptcProfile = iptc;
+            var iptcCaptionValue = iptcCaption?.Value ?? string.Empty;
 
-            // XMP
-            // TODO -- I'm not sure it's worth the effort.
+            // for galleries, read the IPTC caption and set the attachment's caption to that
+            // for other types, the IPTC caption is expected to be null or "",
+            // when that's the case, set the IPTC caption and the attachment caption to the citation.
+            if (item.ItemContentType == ItemContentType.Gallery)
+            {
+                attachment.Caption = iptcCaptionValue;
+            }
+            else
+            {
+                if (iptcCaptionValue == string.Empty)
+                {
+                    iptcCaptionValue = item.Citation;
+                    iptc.SetValue(IptcTag.Caption, iptcCaptionValue);
+                    image.Metadata.IptcProfile = iptc;
+                }
+                attachment.Caption = iptcCaptionValue;
+            }
+
+            // XMP - not worth the effort.
         }
     }
 

@@ -57,7 +57,7 @@ internal class Program
             await imageService.ExecuteAsync(@"c:\temp\ImageSharpOut");
         }
 
-        //await ImportFromZotero();
+        await ImportFromZotero();
         await GenerateImagesAsync();
 
         Console.WriteLine("Press any key");

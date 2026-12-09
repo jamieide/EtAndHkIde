@@ -1,0 +1,24 @@
+﻿@page "/archive/collections/{collectionKey}/galleries/{itemKey}"
+@model EtAndHkIde.Web.Pages.Archive.GalleriesModel
+@{
+}
+
+<partial name="_Breadcrumbs" model="@Model.Breadcrumbs" />
+
+<h1>@Model.Item.Title</h1>
+
+<p>@Model.Item.Abstract</p>
+
+<div class="row g-3">
+    @foreach (var attachment in Model.Item.Attachments)
+    {
+        <div class="col-6 col-md-4 col-lg-3">
+            <figure class="figure">
+                <a href="~/zotero/@attachment.Display" class="glightbox" data-description="@attachment.Caption">
+                    <img src="~/zotero/@attachment.Thumbnail" class="figure-img img-fluid rounded" />
+                </a>
+                <figcaption class="figure-caption">@attachment.Caption</figcaption>
+            </figure>
+        </div>
+    }
+</div>

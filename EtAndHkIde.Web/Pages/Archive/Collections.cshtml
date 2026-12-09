@@ -27,7 +27,7 @@
         @foreach (var item in Model.Items)
         {
             <div class="col">
-                <partial name="_ItemCard" model="@(new ItemCardViewModel
+                <partial name="_ItemCard" model="@(new _ItemCardViewModel
                          {
                              CollectionKey = Model.CollectionSummary.Key,
                              Item = item

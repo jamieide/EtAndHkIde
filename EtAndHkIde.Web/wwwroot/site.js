@@ -1,9 +1,7 @@
-﻿(function () {
-    lightbox.option({
-        wrapAround: true
-    });
-
-})();
+﻿const lightbox = GLightbox({
+    touchNavigation: true,
+    loop: true
+});
 
 var etandhkide = (function () {
     function getState() {

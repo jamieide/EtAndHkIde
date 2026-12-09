@@ -1,7 +1,7 @@
 ﻿@using EtAndHkIde.Archive.Models
-@model ItemCardViewModel
+@model _ItemCardViewModel
 
-@if (@Model.Item.ItemContentType == ItemContentType.Advertising)
+@if (Model.Item.ItemContentType == ItemContentType.Advertising)
 {
     <div class="card">
         <div class="card-header">
@@ -9,6 +9,18 @@
         </div>
         <div class="card-body text-center">
             <img src="~/zotero/@Model.Item.Thumbnail" class="shadow" />
+        </div>
+    </div>
+}
+else if (Model.Item.ItemContentType == ItemContentType.Gallery)
+{
+    <div class="card shadow h-100">
+        <div class="card-body">
+            <h5 class="card-title">
+                <a asp-page="Galleries" asp-route-collectionKey="@Model.CollectionKey" asp-route-itemKey="@Model.Item.Key">@Model.Item.Title</a>
+            </h5>
+            <img src="~/zotero/@Model.Item.Thumbnail" class="shadow float-end m-2" height="160" width="160" />
+            <p class="card-text">@Model.Item.Abstract</p>
         </div>
     </div>
 }

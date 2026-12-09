@@ -7,16 +7,16 @@
       "destination": "wwwroot/lib/twitter-bootstrap/"
     },
     {
-      "library": "lightbox2@2.12.0",
-      "destination": "wwwroot/lib/lightbox2/"
-    },
-    {
       "library": "font-awesome@5.15.1",
       "destination": "wwwroot/lib/font-awesome/"
     },
     {
       "library": "bootswatch@5.3.8",
       "destination": "wwwroot/lib/bootswatch/"
+    },
+    {
+      "library": "glightbox@3.3.1",
+      "destination": "wwwroot/lib/glightbox/"
     }
   ]
 }
