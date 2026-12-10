@@ -17,29 +17,6 @@
     background-color: black !important;
 }
 
-#navbar-links a.nav-link .svg-inline--fa.fa-circle {
-    color: var(--color-primary);
-}
-
-#navbar-links a.nav-link:hover .svg-inline--fa.fa-circle[data-prefix~="far"] {
-    background-color: black;
-}
-
-#navbar-links a.nav-link:hover .svg-inline--fa.fa-circle[data-prefix~="fas"] {
-    color: white;
-}
-
-#navbar-links a.nav-link .svg-inline--fa.fa-inverse {
-    color: white;
-}
-
-#navbar-links a.nav-link:hover .svg-inline--fa.fa-inverse {
-    color: var(--color-primary);
-}
-
-#navbar-links a.nav-link:hover .caption {
-    color: var(--color-primary);
-}
 
 @media(min-width: 768px) {
 
@@ -73,6 +50,28 @@
         margin-right: 2rem;
     }
 }
+
+#navbar-links .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4em;
+    height: 4em;
+    border: 6px solid var(--color-primary);
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: white;
+}
+
+#navbar-links a.nav-link:hover .nav-icon {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+#navbar-links a.nav-link:hover .caption {
+    color: var(--color-primary);
+}
+
 
 /*
     Tags
