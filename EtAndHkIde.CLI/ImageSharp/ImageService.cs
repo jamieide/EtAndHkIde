@@ -19,7 +19,7 @@ namespace EtAndHkIde.CLI.ImageSharp
             _dbContext = dbContext;
         }
 
-
+        // TODO wrap directory access and target wwwroot/zotero directory. Get path from appsettings.
         public async Task ExecuteAsync(string targetDirectory)
         {
             if (!Directory.Exists(targetDirectory))
@@ -27,6 +27,9 @@ namespace EtAndHkIde.CLI.ImageSharp
                 throw new Exception($"Target directory '{targetDirectory}' does not exist.");
             }
             _targetDirectory = targetDirectory;
+
+            Directory.Delete(_targetDirectory);
+            Directory.CreateDirectory(_targetDirectory);
 
             var imageContentTypes = new HashSet<string> { "image/jpeg", "image/jpg", "image/png", "image/tiff" };
 

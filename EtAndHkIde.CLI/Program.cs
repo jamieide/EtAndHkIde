@@ -2,6 +2,7 @@
 using EtAndHkIde.CLI.ImageSharp;
 using EtAndHkIde.CLI.Zotero;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using System.Text.Json;
 
 internal class Program
@@ -19,7 +20,7 @@ internal class Program
             Console.WriteLine(JsonSerializer.Serialize(value, options));
         }
 
-        static async Task ImportFromZotero()
+        static async Task PopulateDatabaseFromZotero(string dbPath)
         {
             // demo collection: 7C72VRIF
             // Ide collection: NJVGILN7
@@ -38,7 +39,7 @@ internal class Program
             //WriteJson(item);
 
             var options = new DbContextOptionsBuilder<ArchiveDbContext>()
-                .UseSqlite("Data source=C:\\Users\\jamie\\source\\EtAndHkIdeDb\\EtAndHkIde.sqlite")
+                .UseSqlite(dbPath)
                 .Options;
             var dbContext = new ArchiveDbContext(options);
 
@@ -46,19 +47,30 @@ internal class Program
             await importService.ExecuteAsync(collectionKey);
         }
 
-        static async Task GenerateImagesAsync() {
+        static async Task GenerateImagesAsync(string dbPath, string zoteroImagesPath) {
 
             var options = new DbContextOptionsBuilder<ArchiveDbContext>()
-                .UseSqlite("Data source=C:\\Users\\jamie\\source\\EtAndHkIdeDb\\EtAndHkIde.sqlite")
+                .UseSqlite(dbPath)
                 .Options;
             var dbContext = new ArchiveDbContext(options);
 
             var imageService = new ImageService(dbContext);
-            await imageService.ExecuteAsync(@"c:\temp\ImageSharpOut");
+            // TODO
+            await imageService.ExecuteAsync(zoteroImagesPath);
         }
 
-        await ImportFromZotero();
-        await GenerateImagesAsync();
+        var config = new ConfigurationBuilder()
+            .SetBasePath(Directory.GetCurrentDirectory())
+            .AddJsonFile("appsettings.json")
+            .Build();
+
+        var dbPath = config["DbPath"] ?? throw new ArgumentException("DbPath");
+        var zoteroImagesPath = config["ZoteroImagesPath"] ?? throw new ArgumentException("ZoteroImagesPath");
+        Console.WriteLine(dbPath);
+        Console.WriteLine(zoteroImagesPath);
+
+        await PopulateDatabaseFromZotero(dbPath);
+        await GenerateImagesAsync(dbPath, zoteroImagesPath);
 
         Console.WriteLine("Press any key");
         Console.ReadKey();
