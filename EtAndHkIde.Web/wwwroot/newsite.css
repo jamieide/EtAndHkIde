@@ -156,3 +156,46 @@ a {
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
+/*
+    GLightbox overrides
+*/
+
+.glightbox-container .goverlay {
+    background-color: var(--color-text);
+}
+
+/* for very tall images */
+.glightbox-container .gslide .gslide-image img {
+    min-width: 0;
+}
+
+.glightbox-container .gslide.zoomed .gslide-image {
+    max-width: 100vw;
+    max-height: 95vh;
+    overflow: auto;
+}
+
+/* description styles */
+.glightbox-container .gslide-description {
+    width: auto;
+    max-width: 300px !important;
+    height: 150px;
+    min-height: 0;
+    margin: auto 0 auto 1em;
+    background: transparent;
+    color: #bbb;
+}
+
+.glightbox-container .gdesc-inner {
+    padding: 0.5em;
+}
+
+.glightbox-container .gslide-title {
+    color: #bbb;
+    font-size: 0.85rem;
+    font-weight: normal;
+    line-height: 1.4;
+    margin: 0;
+}
+

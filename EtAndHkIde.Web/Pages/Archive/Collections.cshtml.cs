@@ -27,5 +27,6 @@ namespace EtAndHkIde.Web.Pages.Archive
         public CollectionSummary CollectionSummary { get; set; }
         public IEnumerable<Item> Items { get; set; }
         public IEnumerable<CollectionSummary> Breadcrumbs { get; set; }
+        
     }
 }

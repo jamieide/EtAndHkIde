@@ -1,6 +1,11 @@
 ﻿@page "{collectionKey}"
 @model EtAndHkIde.Web.Pages.Archive.CollectionsModel
-@{
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            etandhkide.enablePopovers();
+        });
+    </script>
 }
 
 <partial name="_Breadcrumbs" model="@Model.Breadcrumbs" />

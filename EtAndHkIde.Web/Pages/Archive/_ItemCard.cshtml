@@ -3,18 +3,20 @@
 
 @if (Model.Item.ItemContentType == ItemContentType.Advertising)
 {
-    <div class="card">
-        <div class="card-header">
-            <h5 class="card-subtitle text-end">@Model.Item.Date?.Year</h5>
-        </div>
+    <div class="card rounded shadow h-100">
         <div class="card-body text-center">
-            <img src="~/zotero/@Model.Item.Thumbnail" class="shadow" />
+            <h5 class="card-title" data-bs-toggle="popover" data-bs-title="@Model.Item.Citation" data-bs-trigger="hover">
+                <i class="fa fa-solid fa-rectangle-ad me-2"></i>@Model.Item.Date?.Year
+            </h5>
+            <a href="~/zotero/@Model.Item.Attachments.FirstOrDefault()?.Display" class="glightbox" data-gallery="advertisements" data-description="@Model.Item.Citation" data-desc-position="right">
+                <img src="~/zotero/@Model.Item.Thumbnail" class="shadow rounded" />
+            </a>
         </div>
     </div>
 }
 else if (Model.Item.ItemContentType == ItemContentType.Gallery)
 {
-    <div class="card shadow h-100">
+    <div class="card rounded shadow h-100">
         <div class="card-body">
             <h5 class="card-title">
                 <a asp-page="Galleries" asp-route-collectionKey="@Model.CollectionKey" asp-route-itemKey="@Model.Item.Key">@Model.Item.Title</a>
@@ -26,7 +28,7 @@ else if (Model.Item.ItemContentType == ItemContentType.Gallery)
 }
 else
 {
-    <div class="card shadow h-100">
+    <div class="card rounded shadow h-100">
         <div class="card-body">
             <h5 class="card-title">
                 <a asp-page="Items" asp-route-collectionKey="@Model.CollectionKey" asp-route-itemKey="@Model.Item.Key">@Model.Item.Title</a>

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace EtAndHkIde.Web.Data
 {
 
-    // TODO this belongs in Web project using view models
+    // TODO convert to view models
     public class ArchiveService
     {
         private readonly ArchiveDbContext _dbContext;
@@ -34,19 +34,19 @@ namespace EtAndHkIde.Web.Data
                 .ToListAsync();
         }
 
-        public async Task<List<Item>> GetItemsByCollection(string key)
+        public async Task<List<Item>> GetItemsByCollection(string collectionKey)
         {
-            return await _dbContext.CollectionItem
-                .Where(x => x.Collection.Key == key.ToUpperInvariant())
-                .Select(x => x.Item)
+            return await _dbContext.Item
+                .Where(x => x.CollectionItems.Any(y => y.Collection.Key == collectionKey.ToUpperInvariant()))
                 .OrderBy(x => x.Date)
+                .Include(x => x.Attachments)
                 .ToListAsync();
         }
 
-        public async Task<Item> GetItem(string key)
+        public async Task<Item> GetItem(string itemKey)
         {
             return await _dbContext.Item
-                .Where(x => x.Key == key.ToUpperInvariant())
+                .Where(x => x.Key == itemKey.ToUpperInvariant())
                 .Include(x => x.Attachments)
                 .Include(x => x.Attributes)
                 .Include(x => x.Notes)

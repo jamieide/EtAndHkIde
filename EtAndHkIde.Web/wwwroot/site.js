@@ -1,29 +1,23 @@
 ﻿const lightbox = GLightbox({
-    touchNavigation: true,
     loop: true
 });
 
-var etandhkide = (function () {
+const etandhkide = (() => {
+    function enablePopovers() {
+        const popoverElements = document.querySelectorAll('[data-bs-toggle="popover"]');
+        [...popoverElements].forEach(el => new bootstrap.Popover(el));
+    }
+
     function getState() {
         return JSON.parse(window.localStorage.getItem('site-state'));
     }
+
     function setState(siteState) {
         window.localStorage.setItem('site-state', JSON.stringify(siteState));
     }
 
-    var siteState = getState();
-    if (!siteState) {
-        siteState = {
-            "home": {
-                "pagesTab": undefined
-            }
-        }
-        setState(siteState);
-    }
+    // Initialize state...
 
-    return {
-        getState: getState,
-        setState: setState
-    }
+    return { enablePopovers, getState, setState };
 })();
 

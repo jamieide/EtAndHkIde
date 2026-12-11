@@ -14,17 +14,20 @@
     <meta name="description" content="History, photographs, ephemera and more about E. T. & H. K. Ide and the Ide family in Vermont." />
     <title>@ViewData["Title"]</title>
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
     <link rel="stylesheet" href="/lib/bootswatch/flatly/bootstrap.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="/lib/glightbox/css/glightbox.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="/newsite.css" asp-append-version="true" />
-    <script defer src="/lib/twitter-bootstrap/js/bootstrap.min.js" asp-append-version="true"></script>
+    @RenderSectionAsync("Styles", false);
+
+    <script defer src="/lib/twitter-bootstrap/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
     <script defer src="/lib/glightbox/js/glightbox.min.js" asp-append-version="true"></script>
     <script defer src="~/lib/font-awesome/js/fontawesome.min.js" asp-append-version="true"></script>
-    @*     <script defer src="~/lib/font-awesome/js/brands.min.js" asp-append-version="true"></script>
-    <script defer src="~/lib/font-awesome/js/regular.min.js" asp-append-version="true"></script>
- *@
     <script defer src="~/lib/font-awesome/js/solid.min.js" asp-append-version="true"></script>
     <script defer src="/site.js" asp-append-version="true"></script>
+    @RenderSectionAsync("Scripts", false);
+
+    <!-- deprecated, used only on Tags -->
     @RenderSection("Head", false)
 </head>
 <body>
@@ -32,5 +35,6 @@
     <div class="container">
         @RenderBody()
     </div>
+
 </body>
 </html>
