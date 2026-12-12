@@ -24,7 +24,7 @@ namespace EtAndHkIde.Web.Data
 
 
         // TODO this is geared towards newspaper articles only
-        public string Source(string delimiter = "&nbsp;&middot;&nbsp;<wbr>")
+        public string Source(string delimiter = " &bull; ")
         {
             string getAttribute(string key) => Attributes.TryGetValue(key, out var value) ? value : "";
 
@@ -37,7 +37,6 @@ namespace EtAndHkIde.Web.Data
             var parts = new[]
             {
                 getAttribute("Publication"),
-                getAttribute("Place"),
                 date
             }
                 .Where(x => !string.IsNullOrWhiteSpace(x))

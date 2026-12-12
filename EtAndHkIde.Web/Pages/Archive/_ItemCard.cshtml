@@ -39,9 +39,12 @@ else
                 <a asp-page="Items" asp-route-collectionKey="@Model.CollectionKey" asp-route-itemKey="@Model.Item.Key">@Model.Item.Title</a>
             </h5>
             <h6 class="card-subtitle mb-2">
+                <i class="fa-solid fa-newspaper me-1"></i>
                 <small>@Html.Raw(Model.Item.Source())</small>
             </h6>
-            <img src="~/zotero/@Model.Item.PrimaryImageThumbnail" class="shadow float-end m-2" height="160" width="160" />
+            <a asp-page="Items" asp-route-collectionKey="@Model.CollectionKey" asp-route-itemKey="@Model.Item.Key">
+                <img src="~/zotero/@Model.Item.PrimaryImageThumbnail" class="shadow float-end m-2" height="160" width="160" />
+            </a>
             <p class="card-text">@Model.Item.Abstract</p>
         </div>
     </div>

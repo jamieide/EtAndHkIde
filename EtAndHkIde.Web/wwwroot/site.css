@@ -48,6 +48,38 @@ body {
     font-family: var(--font-body);
 }
 
+/*h1 {
+    color: var(--color-primary);
+    font-size: 2.2rem;
+}
+
+h2 {
+    color: var(--color-secondary);
+    font-size: 1.8rem;
+}
+
+h3 {
+    font-size: 1.6rem;
+}
+*/
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--color-secondary);
+    text-decoration: none;
+    border-bottom: 1px dashed transparent;
+}
+
+    a:hover {
+        border-bottom-color: currentColor;
+/*        color: var(--color-accent);
+        text-decoration: underline;
+*/    }
+
+
 /*
     Banner
 */
@@ -112,36 +144,6 @@ body {
 }
 
 
-/*
-    Tags
-*/
-
-h1 {
-    color: var(--color-primary);
-    font-size: 2.2rem;
-}
-
-h2 {
-    color: var(--color-secondary);
-    font-size: 1.8rem;
-}
-
-h3 {
-    font-size: 1.6rem;
-}
-
-img {
-    max-width: 100%;
-    height: auto;
-}
-
-a {
-    color: var(--color-secondary);
-}
-
-    a:hover {
-        color: var(--color-accent);
-    }
 
 /*
     Bootstrap components
@@ -159,12 +161,12 @@ a {
         border: 1px solid #c8c0b2;
     }
 
-.card-title {
+/*.card-title {
     font-family: var(--font-headline);
     color: #713c35;
     font-weight: 600;
 }
-
+*/
 /*.card {
     border: 3px solid var(--color-secondary);
 }
