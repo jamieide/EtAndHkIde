@@ -14,13 +14,13 @@ namespace EtAndHkIde.Web.Pages.Archive
 
         public async Task<ActionResult> OnGet(string collectionKey, string itemKey)
         {
-            CollectionSummary = _archiveCatalog.GetByKey(collectionKey);
-            if (CollectionSummary == null)
+            Collection = _archiveCatalog.GetByKey(collectionKey);
+            if (Collection == null)
             {
                 return NotFound();
             }
             Breadcrumbs = _archiveCatalog.GetPathByKey(collectionKey);
-            Item = await _archiveService.GetItem(collectionKey, itemKey);
+            Item = await _archiveService.GetItemDetails(collectionKey, itemKey);
             if (Item == null || Item.ItemContentType != ItemContentType.Gallery)
             {
                 return NotFound();
@@ -28,8 +28,8 @@ namespace EtAndHkIde.Web.Pages.Archive
             return Page();
         }
 
-        public CollectionSummary CollectionSummary { get; set; }
-        public Item Item { get; set; }
+        public CollectionSummary Collection { get; set; }
+        public ItemDetails Item { get; set; }
         public IEnumerable<CollectionSummary> Breadcrumbs { get; set; }
 
     }

@@ -1,34 +1,61 @@
-﻿/*
-    color scheme: #bd162c, #1643bd, #bd5f16
+﻿@font-face {
+    font-family: 'Source Sans 3';
+    src: url('/fonts/Source_Sans_3/SourceSans3-VariableFont_wght.ttf').format('truetype');
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Source Sans 3';
+    src: url('/fonts/Source_Sans_3/SourceSans3-Italic-VariableFont_wght.ttf').format('truetype');
+    font-weight: 200 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cascadia Mono';
+    src: url('/fonts/Cascadia_Mono/CascadiaMono-VariableFont_wght.ttf').format('truetype');
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Cascadia Mono';
+    src: url('/fonts/Cascadia_Mono/CascadiaMono-Italic-VariableFont_wght.ttf').format('truetype');
+    font-weight: 200 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+:root {
+    --font-body: "Source Sans 3", 'Segoe UI', Arial, sans-serif;
+    --font-headline: "Cascadia Mono", "Courier New", Courier, monospace;
+    --color-primary: #bd162c;
+    --color-secondary: #1643bd;
+    --color-accent: #bd5f16;
+    --color-text: #212529;
+    --color-text-inverse: #fff;
+    /* Override Bootstrap variables */
+    --bs-body-font-family: var(--font-body);
+    --bs-primary: var(--color-primary);
+    --bs-secondary: var(--color-secondary);
+}
+
+body {
+    font-family: var(--font-body);
+}
+
+/*
+    Banner
 */
-
-#navbar-links a.nav-link .svg-inline--fa.fa-circle {
-    color: #bd162c;
-}
-
-#navbar-links a.nav-link:hover .svg-inline--fa.fa-circle[data-prefix~="far"] {
-    background-color: black;
-}
-
-#navbar-links a.nav-link:hover .svg-inline--fa.fa-circle[data-prefix~="fas"] {
-    color: white;
-}
-
-#navbar-links a.nav-link .svg-inline--fa.fa-inverse {
-    color: white;
-}
-
-#navbar-links a.nav-link:hover .svg-inline--fa.fa-inverse {
-    color: #bd162c;
-}
-
-#navbar-links a.nav-link:hover .caption {
-    color: #bd162c;
-}
 
 .navbar-dark.bg-dark {
     background-color: black !important;
 }
+
 
 @media(min-width: 768px) {
 
@@ -63,13 +90,39 @@
     }
 }
 
+#navbar-links .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4em;
+    height: 4em;
+    border: 6px solid var(--color-primary);
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: white;
+}
+
+#navbar-links a.nav-link:hover .nav-icon {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+#navbar-links a.nav-link:hover .caption {
+    color: var(--color-primary);
+}
+
+
+/*
+    Tags
+*/
+
 h1 {
-    color: #bd162c;
+    color: var(--color-primary);
     font-size: 2.2rem;
 }
 
 h2 {
-    color: #1643bd;
+    color: var(--color-secondary);
     font-size: 1.8rem;
 }
 
@@ -83,33 +136,45 @@ img {
 }
 
 a {
-    color: #1643bd;
+    color: var(--color-secondary);
 }
 
     a:hover {
-        color: #bd5f16;
+        color: var(--color-accent);
     }
 
-blockquote, .blockquote {
-    font-size: 1rem;
-    font-style: italic;
-}
-
-
-.list-group-item.active a {
-    color: white;
-}
+/*
+    Bootstrap components
+*/
 
 .card {
-    border: 1px solid #1643bd;
+    background: #fbfaf6;
+    border: 1px solid #d6d0c4;
+    border-radius: 2px;
+}
+
+    .card img {
+        padding: 4px;
+        background: #f1ede3;
+        border: 1px solid #c8c0b2;
+    }
+
+.card-title {
+    font-family: var(--font-headline);
+    color: #713c35;
+    font-weight: 600;
+}
+
+/*.card {
+    border: 3px solid var(--color-secondary);
 }
 
 .card-header {
-    border-bottom: 1px dashed #1643bd;
+    border-bottom: 1px dashed var(--color-accent);
 }
 
 .card-title {
-    color: #bd162c;
+    color: var(--color-primary);
 }
 
 .card-body {
@@ -119,38 +184,56 @@ blockquote, .blockquote {
     .card-body p:last-of-type {
         margin-bottom: 0;
     }
-
-.page-link.nav-link.active {
-    /* style page links when used as nav-links */
-    background-color: #0f7864;
-}
-
-/* 
-    Images are sized to 1, 2/3, 1/2, 1/3, 1/4 of 960px large container.
-    These classes exist to keep figure captions from overrunning the image size.
-    Apply to figure element.
 */
-figure.img-1 figcaption {
-    max-width: 960px;
+/*
+    Utilities
+*/
+
+.text-truncate-5 {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-figure.img-2 figcaption {
-    max-width: 640px;
+/*
+    GLightbox overrides
+*/
+
+.glightbox-container .goverlay {
+    background-color: var(--color-text);
 }
 
-figure.img-3 figcaption {
-    max-width: 480px;
+/* for very tall images */
+.glightbox-container .gslide .gslide-image img {
+    min-width: 0;
 }
 
-figure.img-4 figcaption {
-    max-width: 320px;
+.glightbox-container .gslide.zoomed .gslide-image {
+    max-width: 100vw;
+    max-height: 95vh;
+    overflow: auto;
 }
 
-figure.img-5 figcaption {
-    max-width: 240px;
+/* description styles */
+.glightbox-container .gslide-description {
+    width: auto;
+    max-width: 300px !important;
+    height: 150px;
+    min-height: 0;
+    margin: auto 0 auto 1em;
+    background: transparent;
+    color: #bbb;
 }
 
-.fa-file-pdf {
-    /* Adobe color */
-    color: #ff0000;
+.glightbox-container .gdesc-inner {
+    padding: 0.5em;
+}
+
+.glightbox-container .gslide-title {
+    color: #bbb;
+    font-size: 0.85rem;
+    font-weight: normal;
+    line-height: 1.4;
+    margin: 0;
 }

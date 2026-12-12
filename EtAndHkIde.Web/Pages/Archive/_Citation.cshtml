@@ -1,8 +1,8 @@
-﻿@using EtAndHkIde.Archive.Models
-@model Item
+﻿@using EtAndHkIde.Web.Data
+@model ItemSummary
 
 <div class="card" style="width: 210px;">
-    <img src="~/zotero/@Model.Thumbnail" class="card-img-top" style="width: 200px; height: 200px; margin: auto;" />
+    <img src="~/zotero/@Model.PrimaryImageThumbnail" class="card-img-top" style="width: 200px; height: 200px; margin: auto;" />
     <div class="card-body">
         <cite>
             @Model.Citation

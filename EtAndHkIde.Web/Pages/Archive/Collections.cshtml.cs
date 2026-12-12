@@ -1,4 +1,3 @@
-using EtAndHkIde.Archive.Models;
 using EtAndHkIde.Web.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -14,18 +13,18 @@ namespace EtAndHkIde.Web.Pages.Archive
 
         public async Task<ActionResult> OnGet(string collectionKey)
         {
-            CollectionSummary = _archiveCatalog.GetByKey(collectionKey);
-            if (CollectionSummary == null)
+            Collection = _archiveCatalog.GetByKey(collectionKey);
+            if (Collection == null)
             {
                 return NotFound();
             }
             Breadcrumbs = _archiveCatalog.GetPathByKey(collectionKey);
-            Items = await _archiveService.GetItemsByCollection(collectionKey);
+            Items = await _archiveService.GetItemSummariesByCollection(collectionKey);
             return Page();
         }
 
-        public CollectionSummary CollectionSummary { get; set; }
-        public IEnumerable<Item> Items { get; set; }
+        public CollectionSummary Collection { get; set; }
+        public IEnumerable<ItemSummary> Items { get; set; }
         public IEnumerable<CollectionSummary> Breadcrumbs { get; set; }
         
     }

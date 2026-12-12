@@ -17,15 +17,15 @@
 
     <link rel="stylesheet" href="/lib/bootswatch/flatly/bootstrap.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="/lib/glightbox/css/glightbox.min.css" asp-append-version="true" />
-    <link rel="stylesheet" href="/newsite.css" asp-append-version="true" />
-    @RenderSectionAsync("Styles", false);
+    <link rel="stylesheet" href="/site.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", false);
 
     <script defer src="/lib/twitter-bootstrap/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
     <script defer src="/lib/glightbox/js/glightbox.min.js" asp-append-version="true"></script>
     <script defer src="~/lib/font-awesome/js/fontawesome.min.js" asp-append-version="true"></script>
     <script defer src="~/lib/font-awesome/js/solid.min.js" asp-append-version="true"></script>
     <script defer src="/site.js" asp-append-version="true"></script>
-    @RenderSectionAsync("Scripts", false);
+    @await RenderSectionAsync("Scripts", false);
 
     <!-- deprecated, used only on Tags -->
     @RenderSection("Head", false)

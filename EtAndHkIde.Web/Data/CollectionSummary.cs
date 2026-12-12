@@ -3,6 +3,7 @@ using System.Linq;
 
 namespace EtAndHkIde.Web.Data
 {
+    // TODO rename
     public class CollectionSummary
     {
         public string Key { get; set; }

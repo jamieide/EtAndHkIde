@@ -154,10 +154,9 @@ namespace EtAndHkIde.CLI.Zotero
             item.Creators = string.Join(", ", creators);
 
             // set dates
-            if (zoteroTopItem.Data.TryGetValue("date", out var dateElement) && DateTime.TryParse(dateElement.GetString(), out var dt))
-            {
-                item.Date = DateOnly.FromDateTime(dt);
-            }
+            // Date parsing will occur in the UI to allow for e.g. "c. 1880"
+            // This may blow up, I'm not certain all items have date
+            item.Date = zoteroTopItem.Data["date"].GetString() ?? string.Empty;
             item.DateAdded = zoteroTopItem.Data["dateAdded"].GetDateTime();
             item.DateModified = zoteroTopItem.Data["dateModified"].GetDateTime();
 

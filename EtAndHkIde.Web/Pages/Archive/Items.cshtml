@@ -8,9 +8,9 @@
 
 <h2>Collection Membership</h2>
 <ul>
-    @foreach (var collection in Model.CollectionMembership)
+    @foreach (var collection in Model.Item.Collections)
     {
-        <li>@collection.Name</li>
+        <li>@collection.Value</li>
     }
 </ul>
 
@@ -18,7 +18,7 @@
 @foreach (var note in Model.Item.Notes)
 {
     <div class="my-3">
-        @Html.Raw(note.Content)
+        @Html.Raw(note.Value)
     </div>
 }
 
@@ -27,26 +27,18 @@
 {
     @if (attachment.LinkMode == "linked_file")
     {
-        <img src="~/zotero/@attachment.Display" />
+        <img src="~/zotero/@attachment.Image" />
 
     }
 }
 
-<h3>Paths</h3>
-<ul>
-    @foreach (var attachment in Model.Item.Attachments)
-    {
-        <li>@attachment.Path</li>
-    }
-
-</ul>
 
 <h2>Attributes</h2>
 <table class="table">
     @foreach (var attribute in Model.Item.Attributes)
     {
         <tr>
-            <td>@(attribute.Name)</td>
+            <td>@(attribute.Key)</td>
             <td>@(attribute.Value)</td>
         </tr>
     }

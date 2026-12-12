@@ -1,22 +1,22 @@
 ﻿@page "{collectionKey}"
 @model EtAndHkIde.Web.Pages.Archive.CollectionsModel
-@section Scripts {
+@* @section Scripts {
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             etandhkide.enablePopovers();
         });
     </script>
 }
-
+ *@
 <partial name="_Breadcrumbs" model="@Model.Breadcrumbs" />
 
-<h1>@Model.CollectionSummary.Name</h1>
+<h1>@Model.Collection.Name</h1>
 
-@if (Model.CollectionSummary.Children.Any())
+@if (Model.Collection.Children.Any())
 {
     <h2>Sub-collections</h2>
     <ul>
-        @foreach (var child in Model.CollectionSummary.Children)
+        @foreach (var child in Model.Collection.Children)
         {
             <li>
                 <a asp-page="Collections" asp-route-collectionKey="@child.Key">@child.Name</a>
@@ -34,7 +34,7 @@
             <div class="col">
                 <partial name="_ItemCard" model="@(new _ItemCardViewModel
                          {
-                             CollectionKey = Model.CollectionSummary.Key,
+                             CollectionKey = Model.Collection.Key,
                              Item = item
                          })" />
             </div>

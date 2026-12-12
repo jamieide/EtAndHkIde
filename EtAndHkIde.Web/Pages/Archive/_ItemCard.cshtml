@@ -4,13 +4,18 @@
 @if (Model.Item.ItemContentType == ItemContentType.Advertising)
 {
     <div class="card rounded shadow h-100">
-        <div class="card-body text-center">
-            <h5 class="card-title" data-bs-toggle="popover" data-bs-title="@Model.Item.Citation" data-bs-trigger="hover">
-                <i class="fa fa-solid fa-rectangle-ad me-2"></i>@Model.Item.Date?.Year
-            </h5>
-            <a href="~/zotero/@Model.Item.Attachments.FirstOrDefault()?.Display" class="glightbox" data-gallery="advertisements" data-description="@Model.Item.Citation" data-desc-position="right">
-                <img src="~/zotero/@Model.Item.Thumbnail" class="shadow rounded" />
-            </a>
+        <div class="card-body">
+            <h6 class="card-subtitle mb-3">
+                <span class="h5 me-1">
+                    <i class="fa-solid fa-rectangle-ad"></i>
+                </span>
+                <small>@Html.Raw(Model.Item.Source())</small>
+            </h6>
+            <div class="card-text text-center">
+                <a href="~/zotero/@Model.Item.PrimaryImage" class="glightbox" data-gallery="advertisements" data-description="@Html.Raw(Model.Item.Source("<br/>"))" data-desc-position="right">
+                    <img src="~/zotero/@Model.Item.PrimaryImageThumbnail" class="shadow rounded" />
+                </a>
+            </div>
         </div>
     </div>
 }
@@ -21,7 +26,7 @@ else if (Model.Item.ItemContentType == ItemContentType.Gallery)
             <h5 class="card-title">
                 <a asp-page="Galleries" asp-route-collectionKey="@Model.CollectionKey" asp-route-itemKey="@Model.Item.Key">@Model.Item.Title</a>
             </h5>
-            <img src="~/zotero/@Model.Item.Thumbnail" class="shadow float-end m-2" height="160" width="160" />
+            <img src="~/zotero/@Model.Item.PrimaryImageThumbnail" class="shadow float-end m-2" height="160" width="160" />
             <p class="card-text">@Model.Item.Abstract</p>
         </div>
     </div>
@@ -34,9 +39,9 @@ else
                 <a asp-page="Items" asp-route-collectionKey="@Model.CollectionKey" asp-route-itemKey="@Model.Item.Key">@Model.Item.Title</a>
             </h5>
             <h6 class="card-subtitle mb-2">
-                <small>@Model.Item.Date?.ToString("MMMM dd, yyyy")</small>
+                <small>@Html.Raw(Model.Item.Source())</small>
             </h6>
-            <img src="~/zotero/@Model.Item.Thumbnail" class="shadow float-end m-2" height="160" width="160" />
+            <img src="~/zotero/@Model.Item.PrimaryImageThumbnail" class="shadow float-end m-2" height="160" width="160" />
             <p class="card-text">@Model.Item.Abstract</p>
         </div>
     </div>
