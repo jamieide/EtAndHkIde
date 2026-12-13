@@ -12,7 +12,19 @@ namespace EtAndHkIde.CLI.Zotero
 
         private Dictionary<string, string> _itemTypes = [];
         private Dictionary<string, string> _itemFields = [];
-        private Dictionary<string, ItemContentType> _itemContentTypeByTag = [];
+
+        private static Dictionary<string, ItemContentType> _itemContentTypeByTag = new()
+        {
+            { "ict: Feature", ItemContentType.Feature },
+            { "ict: Article", ItemContentType.Article },
+            { "ict: Mention", ItemContentType.Mention },
+            { "ict: Advertising", ItemContentType.Advertising },
+            { "ict: Gallery", ItemContentType.Gallery }
+        };
+        private static Dictionary<string, NoteContentType> _noteContentTypeByTag = new()
+        {
+            { "nct: Transcript", NoteContentType.Transcript }
+        };
 
         public ZoteroImportService(ZoteroLocalApiService zotero, ArchiveDbContext dbContext)
         {
@@ -29,18 +41,14 @@ namespace EtAndHkIde.CLI.Zotero
             {
                 _itemTypes = await _zotero.GetItemTypesAsync();
                 _itemFields = await _zotero.GetItemFieldsAsync();
+                // Add item fields not returned by Zotero
+                _itemFields.Add("dateAdded", "Date Added");
+                _itemFields.Add("dateModified", "Date Modified");
+
                 // removed ones that should not be attributes
                 _itemFields.Remove("title");
                 _itemFields.Remove("abstractNote");
                 _itemFields.Remove("extra");
-                _itemContentTypeByTag = new Dictionary<string, ItemContentType>()
-                {
-                    { "ict: Feature", ItemContentType.Feature },
-                    { "ict: Article", ItemContentType.Article },
-                    { "ict: Mention", ItemContentType.Mention },
-                    { "ict: Advertising", ItemContentType.Advertising },
-                    { "ict: Gallery", ItemContentType.Gallery }
-                };
 
                 var zoteroCollection = await _zotero.GetCollectionAsync(rootCollectionKey);
                 await ProcessCollection(null, zoteroCollection);
@@ -81,11 +89,14 @@ namespace EtAndHkIde.CLI.Zotero
         private async Task ProcessCollectionItems(Collection collection)
         {
             var zoteroItems = await _zotero.GetItemsByCollectionAsync(collection.Key);
+
             var zoteroTopItems = zoteroItems
                 .Where(x => !x.Data.ContainsKey("parentItem"));
+
             var zoteroChildItems = zoteroItems
                 .Except(zoteroTopItems)
                 .ToLookup(x => x.Data["parentItem"].GetString());
+
             // Remove stand-alone notes from top items
             zoteroTopItems = zoteroTopItems.Where(x => x.Data["itemType"].GetString() != "note");
 
@@ -117,22 +128,12 @@ namespace EtAndHkIde.CLI.Zotero
         {
             var itemType = GetStringValue(zoteroTopItem.Data, "itemType", true);
 
-            // strip HTML from citation
-            var citation = "";
-            if (!string.IsNullOrEmpty(zoteroTopItem.Citation))
-            {
-                var doc = new HtmlDocument();
-                doc.LoadHtml(zoteroTopItem.Citation);
-                citation = HtmlEntity.DeEntitize(doc.DocumentNode.InnerText).Trim();
-            }
-
             var item = new Item
             {
                 Key = zoteroTopItem.Key,
                 ItemType = _itemTypes[itemType],
                 Title = GetStringValue(zoteroTopItem.Data, "title"),
-                Abstract = GetStringValue(zoteroTopItem.Data, "abstractNote"),
-                Citation = citation
+                Abstract = GetStringValue(zoteroTopItem.Data, "abstractNote")
             };
 
             AttachChildren(item, zoteroChildItems);
@@ -156,9 +157,11 @@ namespace EtAndHkIde.CLI.Zotero
             // set dates
             // Date parsing will occur in the UI to allow for e.g. "c. 1880"
             // This may blow up, I'm not certain all items have date
-            item.Date = zoteroTopItem.Data["date"].GetString() ?? string.Empty;
-            item.DateAdded = zoteroTopItem.Data["dateAdded"].GetDateTime();
-            item.DateModified = zoteroTopItem.Data["dateModified"].GetDateTime();
+            var dataDate = GetStringValue(zoteroTopItem.Data, "date");
+            if (DateTime.TryParse(dataDate, out var date))
+            {
+                item.Date = DateOnly.FromDateTime(date);
+            }
 
             // process tags
             if (zoteroTopItem.Data.TryGetValue("tags", out var tagsElement))
@@ -170,10 +173,6 @@ namespace EtAndHkIde.CLI.Zotero
                 {
                     item.ItemContentType = _itemContentTypeByTag[itemContentTypeTag];
                 }
-                else
-                {
-                    item.ItemContentType = ItemContentType.Undefined;
-                }
             }
 
             // attach attributes
@@ -181,10 +180,17 @@ namespace EtAndHkIde.CLI.Zotero
             {
                 if (_itemFields.TryGetValue(entry.Key, out var localized))
                 {
-                    var attribute = new Archive.Models.ItemAttribute
+                    string value = entry.Key switch
+                    {
+                        "dateAdded" => entry.Value.GetDateTime().ToString("MMMM d, yyyy"),
+                        "dateModified" => entry.Value.GetDateTime().ToString("MMMM d, yyyy"),
+                        _ => entry.Value.GetString() ?? string.Empty
+                    };
+
+                    var attribute = new ItemAttribute
                     {
                         Name = localized,
-                        Value = entry.Value.GetString()!
+                        Value = value
                     };
                     item.Attributes.Add(attribute);
                 }

@@ -9,5 +9,6 @@ namespace EtAndHkIde.Archive.Models
         public string Key { get; set; } = string.Empty;
         public long ItemId { get; set; }
         public string Content { get; set; } = string.Empty;
+        public NoteContentType NoteContentType { get; set; } = NoteContentType.Undefined;
     }
 }

@@ -2,10 +2,10 @@
 @model ItemSummary
 
 <div class="card" style="width: 210px;">
-    <img src="~/zotero/@Model.PrimaryImageThumbnail" class="card-img-top" style="width: 200px; height: 200px; margin: auto;" />
+    <img src="~/zotero/@Model.ImageThumbnail" class="card-img-top" style="width: 200px; height: 200px; margin: auto;" />
     <div class="card-body">
         <cite>
-            @Model.Citation
+            @Model.Source("<br/>")
         </cite>
     </div>
 </div>

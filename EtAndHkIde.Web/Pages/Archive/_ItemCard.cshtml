@@ -12,8 +12,8 @@
                 <small>@Html.Raw(Model.Item.Source())</small>
             </h6>
             <div class="card-text text-center">
-                <a href="~/zotero/@Model.Item.PrimaryImage" class="glightbox" data-gallery="advertisements" data-description="@Html.Raw(Model.Item.Source("<br/>"))" data-desc-position="right">
-                    <img src="~/zotero/@Model.Item.PrimaryImageThumbnail" class="shadow rounded" />
+                <a href="~/zotero/@Model.Item.Image" class="glightbox" data-gallery="advertisements" data-description="@Html.Raw(Model.Item.Source("<br/>"))" data-desc-position="right">
+                    <img src="~/zotero/@Model.Item.ImageThumbnail" class="shadow rounded" />
                 </a>
             </div>
         </div>
@@ -26,7 +26,7 @@ else if (Model.Item.ItemContentType == ItemContentType.Gallery)
             <h5 class="card-title">
                 <a asp-page="Galleries" asp-route-collectionKey="@Model.CollectionKey" asp-route-itemKey="@Model.Item.Key">@Model.Item.Title</a>
             </h5>
-            <img src="~/zotero/@Model.Item.PrimaryImageThumbnail" class="shadow float-end m-2" height="160" width="160" />
+            <img src="~/zotero/@Model.Item.ImageThumbnail" class="shadow float-end m-2" height="160" width="160" />
             <p class="card-text">@Model.Item.Abstract</p>
         </div>
     </div>
@@ -43,7 +43,7 @@ else
                 <small>@Html.Raw(Model.Item.Source())</small>
             </h6>
             <a asp-page="Items" asp-route-collectionKey="@Model.CollectionKey" asp-route-itemKey="@Model.Item.Key">
-                <img src="~/zotero/@Model.Item.PrimaryImageThumbnail" class="shadow float-end m-2" height="160" width="160" />
+                <img src="~/zotero/@Model.Item.ImageThumbnail" class="shadow float-end m-2" height="160" width="160" />
             </a>
             <p class="card-text">@Model.Item.Abstract</p>
         </div>

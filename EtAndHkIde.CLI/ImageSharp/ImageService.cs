@@ -28,19 +28,24 @@ namespace EtAndHkIde.CLI.ImageSharp
             }
             _targetDirectory = targetDirectory;
 
-            Directory.Delete(_targetDirectory);
+            Directory.Delete(_targetDirectory, true);
             Directory.CreateDirectory(_targetDirectory);
 
             var imageContentTypes = new HashSet<string> { "image/jpeg", "image/jpg", "image/png", "image/tiff" };
 
-            var items = _dbContext.CollectionItem
-                .Include(x => x.Item).ThenInclude(x => x.Attachments)
-                .Select(x => x.Item);
+            //var items = _dbContext.CollectionItem
+            //    .Include(x => x.Item)
+            //    .ThenInclude(x => x.Attachments)
+            //    .Select(x => x.Item);
+            var items = _dbContext.Item
+                .Include(x => x.Attachments)
+                .ToList();
 
             foreach (var item in items)
             {
                 foreach (var attachment in item.Attachments)
                 {
+                    // TODO handle only linked_file or whatever the name is
                     if (!imageContentTypes.Contains(attachment.ContentType) || string.IsNullOrEmpty(attachment.Path))
                     {
                         continue;
@@ -51,18 +56,13 @@ namespace EtAndHkIde.CLI.ImageSharp
                         // failed on banker
                         continue;
                     }
+
                     using Image image = Image.Load(attachment.Path);
 
                     attachment.Thumbnail = await GenerateThumbnailAsync(attachment, image);
-                    attachment.Display = await GenerateDisplayImageAsync(item, attachment, image);
-                }
-
-                // For now, grab the first attachment thumbnail for the item thumbnail
-                var candidate = item.Attachments
-                    .FirstOrDefault(x => !string.IsNullOrEmpty(x.Thumbnail));
-                if (candidate != null)
-                {
-                    item.Thumbnail = candidate.Thumbnail;
+                    attachment.Image = await GenerateDisplayImageAsync(item, attachment, image);
+                    // remove the file system path
+                    attachment.Path = string.Empty;
                 }
 
                 await _dbContext.SaveChangesAsync();
@@ -157,16 +157,17 @@ namespace EtAndHkIde.CLI.ImageSharp
             {
                 attachment.Caption = iptcCaptionValue;
             }
-            else
-            {
-                if (iptcCaptionValue == string.Empty)
-                {
-                    iptcCaptionValue = item.Citation;
-                    iptc.SetValue(IptcTag.Caption, iptcCaptionValue);
-                    image.Metadata.IptcProfile = iptc;
-                }
-                attachment.Caption = iptcCaptionValue;
-            }
+            // TODO caption without citation
+            //else
+            //{
+            //    if (iptcCaptionValue == string.Empty)
+            //    {
+            //        iptcCaptionValue = item.Source();
+            //        iptc.SetValue(IptcTag.Caption, iptcCaptionValue);
+            //        image.Metadata.IptcProfile = iptc;
+            //    }
+            //    attachment.Caption = iptcCaptionValue;
+            //}
 
             // XMP - not worth the effort.
         }

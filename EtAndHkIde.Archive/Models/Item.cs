@@ -11,14 +11,8 @@ namespace EtAndHkIde.Archive.Models
         public string Title { get; set; } = string.Empty;
         public string Abstract { get; set; } = string.Empty;
         public string Creators { get; set; } = string.Empty;
-        [Obsolete("Retrieve from attributes")]
-        public string Date { get; set; } = string.Empty;
-        public DateTime DateAdded { get; set; }
-        public DateTime DateModified { get; set; }
-        public ItemContentType ItemContentType { get; set; }
-        [Obsolete]
-        public string Citation { get; set; } = string.Empty;
-        public string Thumbnail { get; set; } = string.Empty;
+        public ItemContentType ItemContentType { get; set; } = ItemContentType.Undefined;
+        public DateOnly? Date { get; set; } = null;
 
         public ICollection<CollectionItem> CollectionItems { get; set; } = [];
         public ICollection<Attachment> Attachments { get; set; } = [];

@@ -5,7 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using System.Xml;
 
 namespace EtAndHkIde.Web.Data
 {
@@ -69,39 +68,16 @@ namespace EtAndHkIde.Web.Data
                 .SingleOrDefaultAsync();
         }
 
-        public async Task<ItemSummary> GetItemSummary(string collectionKey, string itemKey)
-        {
-            // TODO store PrimaryImage in DB
-            return await _dbContext.Item
-                .Where(x => x.Key == itemKey.ToUpperInvariant() &&
-                    x.CollectionItems.Any(y => y.Collection.Key == collectionKey.ToUpperInvariant()))
-                .OrderBy(x => x.Date)
-                .Select(x => new ItemSummary
-                {
-                    Key = x.Key,
-                    ItemType = x.ItemType,
-                    Title = x.Title,
-                    Abstract = x.Abstract,
-                    Creators = x.Creators,
-                    Date = x.Date,
-                    DateAdded = x.DateAdded,
-                    DateModified = x.DateModified,
-                    ItemContentType = x.ItemContentType,
-                    Citation = x.Citation,
-                    PrimaryImage = x.Attachments.FirstOrDefault().Display,
-                    PrimaryImageThumbnail = x.Thumbnail,
-                    Attributes = x.Attributes.ToDictionary(k => k.Name, v => v.Value)
-                }).SingleOrDefaultAsync();
-        }
-
         public async Task<IEnumerable<ItemSummary>> GetItemSummariesByCollection(string collectionKey)
         {
             var items = await _dbContext.Item
                 .Where(x => x.CollectionItems.Any(y => y.Collection.Key == collectionKey.ToUpperInvariant()))
                 .Include(x => x.Attachments)
                 .Include(x => x.Attributes)
+                .Include(x => x.Notes)
                 .OrderBy(x => x.Date)
-                .ToArrayAsync();
+                .ToListAsync();
+
             var itemSummaries = new List<ItemSummary>();
             foreach (var item in items)
             {
@@ -112,19 +88,21 @@ namespace EtAndHkIde.Web.Data
                     Title = item.Title,
                     Abstract = item.Abstract,
                     Creators = item.Creators,
-                    Date = item.Date,
-                    DateAdded = item.DateAdded,
-                    DateModified = item.DateModified,
                     ItemContentType = item.ItemContentType,
-                    Citation = item.Citation,
-                    PrimaryImageThumbnail = item.Thumbnail,
+                    Date = item.Date,
+                    Attributes = item.Attributes.ToDictionary(k => k.Name, v => v.Value),
+                    HasTranscript = item.Notes.Any(y => y.NoteContentType == NoteContentType.Transcript)
                 };
-                // TODO populate on DB load
-                if (item.Attachments.Any())
+
+                // TODO check for primary image
+                var firstImage = item.Attachments
+                    .FirstOrDefault(x => !string.IsNullOrWhiteSpace(x.Image));
+                if (firstImage is not null)
                 {
-                    itemSummary.PrimaryImage = item.Attachments.First().Display;
+                    itemSummary.ImageThumbnail = firstImage.Thumbnail;
+                    itemSummary.Image = firstImage.Image;
                 }
-                itemSummary.Attributes = item.Attributes.ToDictionary(k => k.Name, v => v.Value);
+
                 itemSummaries.Add(itemSummary);
             }
             return itemSummaries;
@@ -152,17 +130,16 @@ namespace EtAndHkIde.Web.Data
                 Abstract = item.Abstract,
                 Creators = item.Creators,
                 Date = item.Date,
-                DateAdded = item.DateAdded,
-                DateModified = item.DateModified,
-                ItemContentType = item.ItemContentType,
-                Citation = item.Citation,
-                PrimaryImageThumbnail = item.Thumbnail,
+                ItemContentType = item.ItemContentType
             };
 
             // TODO populate on DB load
-            if (item.Attachments.Any())
+            var firstImage = item.Attachments
+                .FirstOrDefault(x => !string.IsNullOrWhiteSpace(x.Image));
+            if (firstImage is not null)
             {
-                itemDetails.PrimaryImage = item.Attachments.First().Display;
+                itemDetails.ImageThumbnail = firstImage.Thumbnail;
+                itemDetails.Image = firstImage.Image;
             }
             itemDetails.Attributes = item.Attributes
                 .ToDictionary(k => k.Name, v => v.Value);
@@ -173,9 +150,10 @@ namespace EtAndHkIde.Web.Data
                 LinkMode = x.LinkMode,
                 ContentType = x.ContentType,
                 Caption = x.Caption,
-                Image = x.Display,
+                Image = x.Image,
                 Thumbnail = x.Thumbnail
             }).ToArray();
+            // TODO I now have note content type to care about, use view models
             itemDetails.Notes = item.Notes
                 .ToDictionary(k => k.Key, v => v.Content);
 

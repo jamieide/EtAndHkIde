@@ -13,13 +13,12 @@ namespace EtAndHkIde.Web.Data
         public string Title { get; set; } = string.Empty;
         public string Abstract { get; set; } = string.Empty;
         public string Creators { get; set; } = string.Empty;
-        public string Date { get; set; } = string.Empty;
-        public DateTime DateAdded { get; set; }
-        public DateTime DateModified { get; set; }
-        public ItemContentType ItemContentType { get; set; }
-        public string Citation { get; set; } = string.Empty;
-        public string PrimaryImage { get; set; } = string.Empty;
-        public string PrimaryImageThumbnail { get; set; } = string.Empty;
+        public ItemContentType ItemContentType { get; set; } = ItemContentType.Undefined;
+        public DateOnly? Date { get; set; } = null;
+
+        public bool HasTranscript { get; set; }
+        public string Image { get; set; } = string.Empty;
+        public string ImageThumbnail { get; set; } = string.Empty;
         public IDictionary<string, string> Attributes { get; set; } = new Dictionary<string, string>();
 
 
@@ -28,16 +27,10 @@ namespace EtAndHkIde.Web.Data
         {
             string getAttribute(string key) => Attributes.TryGetValue(key, out var value) ? value : "";
 
-            var date = getAttribute("Date");
-            if( DateTime.TryParse(date, out var parsedDate))
-            {
-                date = parsedDate.ToString("MMMM d, yyyy");
-            }
-
             var parts = new[]
             {
                 getAttribute("Publication"),
-                date
+                Date.HasValue ? Date.Value.ToString("MMMM d, yyyy") : getAttribute("Date")
             }
                 .Where(x => !string.IsNullOrWhiteSpace(x))
                 .Select(HtmlEncoder.Default.Encode);
