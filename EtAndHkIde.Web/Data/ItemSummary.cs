@@ -17,8 +17,11 @@ namespace EtAndHkIde.Web.Data
         public DateOnly? Date { get; set; } = null;
 
         public bool HasTranscript { get; set; }
+
         public string Image { get; set; } = string.Empty;
         public string ImageThumbnail { get; set; } = string.Empty;
+        public bool HasImage => !string.IsNullOrEmpty(Image);
+
         public IDictionary<string, string> Attributes { get; set; } = new Dictionary<string, string>();
 
 

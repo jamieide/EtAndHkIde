@@ -222,8 +222,18 @@ namespace EtAndHkIde.CLI.Zotero
                         var note = new Note
                         {
                             Key = zoteroChildItem.Key,
-                            Content = GetStringValue(zoteroChildItem.Data, "note", true)
+                            Content = GetStringValue(zoteroChildItem.Data, "note", true),
                         };
+                        if (zoteroChildItem.Data.TryGetValue("tags", out var tagsElement))
+                        {
+                            var noteContentTypeTag = tagsElement.EnumerateArray()
+                                .Select(x => x.GetProperty("tag").GetString()!)
+                                .FirstOrDefault(x => x.StartsWith("nct:")); // first one wins TODO add logging?
+                            if (noteContentTypeTag != null)
+                            {
+                                note.NoteContentType = _noteContentTypeByTag[noteContentTypeTag];
+                            }
+                        }
                         item.Notes.Add(note);
                         break;
                     default:
