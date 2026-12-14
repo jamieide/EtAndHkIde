@@ -1,8 +1,10 @@
 ﻿using EtAndHkIde.Archive;
 using EtAndHkIde.CLI.ImageSharp;
+using EtAndHkIde.CLI.OpenAI;
 using EtAndHkIde.CLI.Zotero;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using System.Security.Cryptography;
 using System.Text.Json;
 
 internal class Program
@@ -59,6 +61,14 @@ internal class Program
             await imageService.ExecuteAsync(zoteroImagesPath);
         }
 
+        static async Task ConvertClippingsToItems(string openAiKey, string collectionKey)
+        {
+            var zotero = new ZoteroLocalApiService();
+            var openAi = new OpenAIService(openAiKey);
+            var utilities = new ClippingConverter(zotero, openAi);
+            await utilities.ExecuteAsync(collectionKey);
+        }
+
         var config = new ConfigurationBuilder()
             .SetBasePath(Directory.GetCurrentDirectory())
             .AddJsonFile("appsettings.json")
@@ -66,11 +76,15 @@ internal class Program
 
         var dbPath = config["DbPath"] ?? throw new ArgumentException("DbPath");
         var zoteroImagesPath = config["ZoteroImagesPath"] ?? throw new ArgumentException("ZoteroImagesPath");
-        Console.WriteLine(dbPath);
-        Console.WriteLine(zoteroImagesPath);
+
+        var secretConfig = new ConfigurationBuilder()
+            .AddUserSecrets<Program>()
+            .Build();
+        string openAiKey = secretConfig["OpenAI:ApiKey"] ?? throw new Exception("OpenAI:ApiKey");
 
         await PopulateDatabaseFromZotero(dbPath);
         await GenerateImagesAsync(dbPath, zoteroImagesPath);
+        //await ConvertClippingsToItems(openAiKey, "DTVBH2F4");
 
         Console.WriteLine("Press any key");
         Console.ReadKey();

@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace EtAndHkIde.CLI.Zotero
 {
-    public class ZoteroImportService
+    internal class ZoteroImportService
     {
         private readonly ZoteroLocalApiService _zotero;
         private readonly ArchiveDbContext _dbContext;
