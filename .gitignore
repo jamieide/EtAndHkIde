@@ -339,3 +339,4 @@ ASALocalRun/
 # BeatPulse healthcheck temp database
 healthchecksdb
 /EtAndHkIde.CLI/sixlabors.lic
+/EtAndHkIde.CLI/appsettings.json
